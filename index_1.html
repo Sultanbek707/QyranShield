@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QyranShield — киберқауіпсіздік академиясы</title>
+<meta name="claude:search" content="Қазақ тіліндегі интерактивті киберқауіпсіздік және этикалық хакинг оқу платформасы. 12 теория модулі оңай түсіндірмелермен, қате сұрақтарды жатталғанша қайталайтын жаттау режимі (аралықпен қайталау карточкалары), Linux терминал симуляторы, SQL инъекция, XSS, фишинг, лог талдау және хэш бұзу зертханалары, CTF, емтихан мен сертификат. Қара фондағы жасыл цифрлық жаңбыр анимациясы мен неон-жасыл терминал стилі, хакерлік фильмдердегідей.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#020804;--ink:#c9ffd9;--mut:#6fae84;--line:#0e3a1d;--card:#06160b;--acc:#00ff66;--ai:#001a08;--g:#00e65c;--gi:#001a08;--ok:#39ff88;--bad:#ff4d6d;--sl:#000;--glow:0 0 16px rgba(0,255,102,.45);--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:60;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);opacity:.35}::selection{background:#00ff66;color:#001a08}
+h1,h2,h3{line-height:1.12;margin:0 0 .5em;font-weight:800;letter-spacing:-.02em;font-family:'JetBrains Mono',ui-monospace,monospace}h1,h2{color:#eafff0;text-shadow:var(--glow)}h2{font-size:clamp(28px,4vw,42px)}h3{font-size:20px;line-height:1.25}
+a{color:inherit}pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:var(--mono);font-size:.9em;background:var(--card);padding:1px 5px;border-radius:5px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}section{padding:64px 0;border-top:1px solid var(--line)}
+.lead{color:var(--mut);max-width:68ch;margin:0 0 28px}
+button,.btn{font:600 15px Manrope,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--g);background:transparent;color:var(--ink);cursor:pointer}button:hover{background:var(--card);box-shadow:0 0 12px rgba(0,255,102,.25)}button.pri{background:var(--g);color:var(--gi);border-color:var(--g)}button.pri:hover{filter:brightness(1.1);box-shadow:0 0 18px rgba(0,255,102,.5)}
+input,textarea,select{font:16px Manrope,sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}input:focus,textarea:focus,select:focus,button:focus-visible{outline:3px solid var(--g);outline-offset:1px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.mut{color:var(--mut)}.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:rgba(0,8,3,.94);color:#c9ffd9;border-bottom:1px solid #00b347;box-shadow:0 0 22px rgba(0,255,102,.18)}
+header .w{display:flex;align-items:center;gap:18px;min-height:62px}
+.brand{font-weight:800;font-size:19px;white-space:nowrap;display:flex;align-items:center;gap:9px;text-decoration:none;color:#fff}
+.brand svg{flex:none}
+nav.scroll{display:flex;gap:2px;flex:1;scrollbar-width:none}nav a{text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600;font-size:15px;white-space:nowrap;color:#7fcf98}nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.xpchip{white-space:nowrap;font-weight:800;background:#00ff66;color:#000d05;padding:6px 12px;border-radius:99px;font-size:14px}
+nav a{flex:none}@media(max-width:900px){header{position:static}}@media(max-width:700px){header .w{flex-wrap:wrap;gap:6px 12px;padding-block:10px}.brand{flex:1}nav.scroll{order:3;flex-basis:100%}}
+</style>
+<header><div class="w">
+  <a class="brand" href="#top"><svg width="28" height="30" viewBox="0 0 26 28" aria-hidden="true"><path d="M13 1 2 5v8c0 7 4.6 11.6 11 14 6.4-2.4 11-7 11-14V5L13 1Z" fill="#00ff66"/><path d="m8.5 10.5 3 3-3 3M13.5 17h4" fill="none" stroke="#000d05" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>QyranShield</a>
+  <nav class="scroll" aria-label="Бөлімдер">
+    <a href="#linux">Linux</a><a href="#roadmap">Жол картасы</a><a href="#theory">Теория</a><a href="#train">Жаттау</a><a href="#labs">Зертханалар</a><a href="#ctf">CTF</a><a href="#exam">Емтихан</a><a href="#glossary">Сөздік</a><a href="#resources">Мансап</a>
+  </nav>
+  <span class="xpchip" id="xpChip">0 XP</span>
+</div></header>
+
+<style>
+.hero{background:#000;color:#c9ffd9;padding:52px 0 64px;border:0;position:relative;overflow:hidden}
+#rain{position:absolute;inset:0;width:100%;height:100%;display:block}.hero::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(0,6,2,.94) 0,rgba(0,6,2,.78) 45%,rgba(0,6,2,.4) 100%),linear-gradient(transparent 70%,#020804)}.typed{font:600 14px var(--mono);color:#00ff66;min-height:22px}.typed::after{content:'█';animation:bl 1s steps(1) infinite;margin-left:2px}
+.hero .w{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:36px;align-items:center}
+.hero h1{font-size:clamp(25px,7vw,54px);line-height:1.04;color:#fff;margin-top:16px}
+.hero .lead{color:#8fd4a4;margin:0}
+.hero .tag{background:rgba(0,255,102,.12);border-color:rgba(0,255,102,.3);color:#00ff66}
+.lvl{background:rgba(0,10,4,.88);color:#00ff66;border:2px solid #00ff66;box-shadow:0 0 26px rgba(0,255,102,.35),inset 0 0 26px rgba(0,255,102,.1);border-radius:3px;padding:18px 22px;margin:24px 0 14px;font-family:var(--mono);text-align:center}.lvl .lt{font-weight:700;letter-spacing:.08em;font-size:clamp(15px,2vw,19px);text-shadow:var(--glow)}.lvl .pct{font:800 30px var(--mono);text-shadow:var(--glow);margin-top:6px}
+.lvl b{display:block;font-size:15px;line-height:1.3;color:#c9ffd9;font-weight:600;margin:4px 0 12px}.lvl small{font-weight:600}
+.bar{height:26px;border:2px solid #00ff66;padding:3px;overflow:hidden}.bar i{display:block;height:100%;background:repeating-linear-gradient(90deg,#00ff66 0 12px,transparent 12px 16px);width:0;transition:width .6s;box-shadow:0 0 12px rgba(0,255,102,.6)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.stats div{border:1px solid #0e5a2b;background:rgba(0,10,4,.75);border-radius:4px;padding:10px 12px}.stats b{font-size:24px;display:block;line-height:1.2;color:#fff}.stats span{font-size:13px;color:#5f9e74}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.hb{display:inline-flex;align-items:center;text-decoration:none;font-weight:700;min-height:46px;padding:0 20px;border-radius:10px}
+.hb.m{background:#00ff66;color:#000d05}.hb.o{border:1.5px solid rgba(228,243,234,.6);color:#fff}.hb:hover{filter:brightness(1.08)}
+.art svg{width:100%;height:auto;display:block;overflow:visible}
+.fl{animation:fl 6s ease-in-out infinite}.fl.d2{animation-delay:-3s}@keyframes fl{50%{transform:translateY(-9px)}}
+.blink{animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+.dash{stroke-dasharray:5 7;animation:dsh 3s linear infinite}@keyframes dsh{to{stroke-dashoffset:-48}}
+@media(max-width:900px){.hero .w{grid-template-columns:minmax(0,1fr)}.art{max-width:560px}}
+</style>
+<section class="hero" id="top"><canvas id="rain" aria-hidden="true"></canvas><div class="w">
+  <div>
+    <div class="typed" id="typed"></div>
+    <h1>Киберқауіпсіздікті Linux терминалынан бастап кәсіби деңгейге дейін меңгер</h1>
+    <p class="lead">12 модуль оңай түсіндірмелермен, жатталғанша қайталайтын жаттау режимі, 8 зертхана, 13 CTF және сертификаты бар емтихан. Барлығы браузердегі қауіпсіз симуляция.</p>
+    <div class="lvl"><div class="lt">ОҚУ ПРОЦЕСІ ЖҮРІП ЖАТЫР</div><b>Деңгейің: <span id="lvlName">Жаңадан бастаушы</span></b><div class="bar"><i id="lvlBar"></i></div><div class="pct" id="lvlPct">0%</div><small id="lvlNext">Келесі деңгейге 150 XP</small></div>
+    <div class="stats">
+      <div><b id="stM">0/12</b><span>модуль</span></div>
+      <div><b id="stL">0/8</b><span>зертхана</span></div>
+      <div><b id="stC">0/13</b><span>CTF флаг</span></div>
+    </div>
+    <div class="row"><a class="hb m" href="#theory">Оқуды бастау</a><a class="hb o" href="#linux">Терминалды ашу</a></div>
+  </div>
+  <div class="art">
+    <svg viewBox="0 0 600 500" role="img" aria-label="Linux терминалы ашық монитор, қалқан, файл жүйесі және шифрлау құлпы">
+      <defs><linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06200f"/><stop offset="1" stop-color="#020d07"/></linearGradient></defs>
+      <g fill="none" stroke="#00cc52" stroke-opacity=".5" stroke-width="1.6"><path class="dash" d="M28 92 L118 46 L214 30 L300 22"/><path class="dash" d="M512 214 L580 262 L566 330"/></g>
+      <g fill="#00ff66"><circle cx="28" cy="92" r="5"/><circle cx="118" cy="46" r="5"/><circle cx="214" cy="30" r="4"/><circle cx="580" cy="262" r="5"/><circle cx="566" cy="330" r="4"/></g>
+      <text x="22" y="150" fill="#00cc52" fill-opacity=".45" font-family="JetBrains Mono,monospace" font-size="12">01001011 01011010</text>
+      <text x="22" y="170" fill="#00cc52" fill-opacity=".3" font-family="JetBrains Mono,monospace" font-size="12">0x4B 0x5A 0x43</text>
+      <rect x="90" y="70" width="420" height="292" rx="20" fill="#031a0b" stroke="#00cc52" stroke-opacity=".55" stroke-width="2"/>
+      <rect x="108" y="88" width="384" height="244" rx="10" fill="url(#scr)"/>
+      <circle cx="126" cy="104" r="5" fill="#ff5f56"/><circle cx="143" cy="104" r="5" fill="#ffbd2e"/><circle cx="160" cy="104" r="5" fill="#27c93f"/>
+      <text x="230" y="108" fill="#3f7a52" font-family="JetBrains Mono,monospace" font-size="11">root@kyberlab: ~ — bash</text>
+      <g font-family="JetBrains Mono,monospace" font-size="13" style="white-space:pre">
+        <text x="124" y="138"><tspan fill="#00ff66">root@kyberlab</tspan><tspan fill="#c9ffd9">:~# nmap -sV 10.10.10.5</tspan></text>
+        <text x="124" y="160" fill="#5f9e74">PORT     STATE SERVICE</text>
+        <text x="124" y="180" fill="#c9ffd9">22/tcp   open  ssh</text>
+        <text x="124" y="200" fill="#c9ffd9">80/tcp   open  http</text>
+        <text x="124" y="220" fill="#ffb4a8">3306/tcp open  mysql  [!]</text>
+        <text x="124" y="248"><tspan fill="#00ff66">root@kyberlab</tspan><tspan fill="#c9ffd9">:~# cat /etc/shadow</tspan></text>
+        <text x="124" y="268" fill="#ff8a80">Permission denied</text>
+        <text x="124" y="298"><tspan fill="#00ff66">root@kyberlab</tspan><tspan fill="#c9ffd9">:~# </tspan></text>
+      </g>
+      <rect class="blink" x="262" y="287" width="9" height="15" fill="#00ff66"/>
+      <path d="M262 362h76l16 48H246Z" fill="#031a0b" stroke="#00cc52" stroke-opacity=".4"/>
+      <rect x="208" y="406" width="184" height="13" rx="6.5" fill="#052611"/>
+      <g class="fl"><path d="M522 26 468 46v42c0 34 22 55 54 66 32-11 54-32 54-66V46Z" fill="#00ff66"/><path d="m497 90 17 17 31-33" stroke="#000d05" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g class="fl d2">
+        <rect x="10" y="300" width="196" height="160" rx="14" fill="#052611" stroke="#00cc52" stroke-opacity=".55"/>
+        <text x="28" y="326" fill="#00ff66" font-family="Manrope,sans-serif" font-weight="800" font-size="13">Файл жүйесі</text>
+        <g font-family="JetBrains Mono,monospace" font-size="12.5" fill="#c9ffd9" style="white-space:pre"><text x="28" y="352">/</text><text x="28" y="374">├─ etc/</text><text x="28" y="396">├─ home/</text><text x="28" y="418">│  └─ .secret/</text><text x="28" y="440">└─ var/log/</text></g>
+        <path d="M150 386h34l4 6h14v28h-52Z" fill="#00cc52" fill-opacity=".85"/>
+      </g>
+      <g class="fl">
+        <rect x="414" y="334" width="170" height="112" rx="14" fill="#00ff66"/>
+        <path d="M444 378v-10a13 13 0 0 1 26 0v10" stroke="#000d05" stroke-width="5" fill="none"/>
+        <rect x="436" y="377" width="42" height="34" rx="6" fill="#000d05"/><circle cx="457" cy="392" r="4" fill="#00ff66"/>
+        <text x="490" y="388" fill="#000d05" font-family="Manrope,sans-serif" font-weight="800" font-size="16">AES-256</text>
+        <text x="490" y="408" fill="#010d06" font-family="Manrope,sans-serif" font-size="12">шифрланған</text>
+      </g>
+    </svg>
+  </div>
+</div></section>
+
+<style>
+.ethic{background:var(--sl);color:#c9ffd9;padding:22px 0;border:0}
+.ethic .w{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.ethic b{font-size:18px;color:#00ff66}.ethic p{margin:0;flex:1;min-width:260px}
+</style>
+<section class="ethic"><div class="w"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#00ff66" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9.6 4.6-1.2 8-4.6 8-9.6V6l-8-3Z"/><path d="M12 8v5M12 16.5v.5"/></svg><b>Этика ережесі</b><p>Хакерлік дағдыны тек өз жүйеңде, оқу платформаларында немесе жазбаша рұқсат бар жерде қолдан. Бөтен жүйеге рұқсатсыз кіру — ҚР Қылмыстық кодексі бойынша қылмыс (205-бап, ақпаратқа заңсыз қол жеткізу). Жақсы хакер — қорғаушы.</p></div></section>
+
+<style>
+.sechd{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:28px;align-items:center;margin-bottom:8px}.sechd svg{width:100%;height:auto;display:block}
+@media(max-width:760px){.sechd{grid-template-columns:minmax(0,1fr)}.sechd svg{max-width:220px}}
+.lxg{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:24px;align-items:start}
+@media(max-width:980px){.lxg{grid-template-columns:minmax(0,1fr)}}
+.term{background:#000;color:#b8ffcc;border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(0,40,15,.28);border:1px solid #0e3a1d}
+.tbar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#001a09;font:13px var(--mono);color:#5f9e74}
+.tbar i{width:12px;height:12px;border-radius:50%;background:#ff5f56;flex:none}.tbar i:nth-child(2){background:#ffbd2e}.tbar i:nth-child(3){background:#27c93f}.tbar span{margin-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tout{height:400px;overflow-y:auto;padding:14px 16px 4px;font:14px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;cursor:text}
+.tline{display:flex;gap:8px;padding:0 16px 14px;font:14px var(--mono);align-items:center}
+.tline label{color:#00ff66;white-space:nowrap}.tline input{background:transparent;border:0;color:#fff;padding:4px 0;font:16px var(--mono);outline:none}
+.tout .p{color:#00ff66}.tout .e{color:#ff8a80}.tout .h{color:#00ff66}.tout .d{color:#8fd3ff}
+.missions{padding:12px 16px 16px;border-top:1px solid #0e3a1d;font-size:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px}
+.missions div{color:#5f9e74}.missions div.done{color:#00ff66}
+@media(max-width:600px){.missions{grid-template-columns:minmax(0,1fr)}.tout{height:320px}}
+.fsc{background:#000d05;color:#c9ffd9;border-radius:18px;padding:20px}
+.fsc h3{color:#fff;font-size:18px;margin:0 0 4px}.fsc p{color:#5f9e74;font-size:14px;margin:0 0 10px}.fsc svg{width:100%;height:auto;display:block}
+.fsc hr{border:0;border-top:1px solid #0e3a1d;margin:18px 0}
+.cmds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.cmd{text-align:left;height:auto;min-height:0;padding:14px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);display:grid;gap:8px;font-weight:500;align-content:start}
+.cmd:hover{border-color:var(--g);background:var(--card)}
+.ic{width:38px;height:38px;border-radius:10px;background:var(--card);color:var(--g);display:grid;place-items:center;flex:none}.cmd:hover .ic{background:var(--bg)}
+.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cmd code{background:none;padding:0;font-weight:600;color:var(--ink);font-size:14px}.cmd span{font-size:14px;color:var(--mut);line-height:1.45}
+.distro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.distro>div{display:flex;gap:14px;align-items:flex-start;border-radius:14px;padding:16px;background:var(--card)}.distro b{display:block}.distro span{font-size:14px;color:var(--mut)}
+.distro i{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:800 15px Manrope,sans-serif;font-style:normal;color:#fff}
+@media(max-width:980px){.cmds{grid-template-columns:repeat(2,minmax(0,1fr))}.distro{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.distro{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="linux"><div class="w">
+  <div class="sechd">
+    <div><h2>Linux — хакердің басты құралы</h2><p class="lead">Серверлердің көбі Linux-та жұмыс істейді, ал пентест құралдарының бәрі Kali мен Parrot-та жиналған. Төмендегі терминал — нағыз bash сияқты: файлдарды ақтар, логтарды сүз, серверді сканерле. <code>help</code> деп бастап, 6 миссияны орында.</p></div>
+    <svg viewBox="0 0 230 170" aria-hidden="true"><rect x="14" y="20" width="190" height="128" rx="14" fill="#000d05"/><rect x="14" y="20" width="190" height="24" rx="12" fill="#052611"/><circle cx="32" cy="32" r="4" fill="#ff5f56"/><circle cx="45" cy="32" r="4" fill="#ffbd2e"/><circle cx="58" cy="32" r="4" fill="#27c93f"/><path d="m34 70 16 14-16 14" stroke="#00ff66" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="60" y="94" width="40" height="7" rx="3.5" fill="#00ff66" class="blink"/><rect x="34" y="114" width="120" height="6" rx="3" fill="#0e3a1d"/><rect x="34" y="126" width="80" height="6" rx="3" fill="#0e3a1d"/><circle cx="196" cy="140" r="26" fill="#00ff66"/><path d="M186 140h20M196 130v20" stroke="#000d05" stroke-width="5" stroke-linecap="round"/></svg>
+  </div>
+  <div class="lxg">
+    <div class="term" id="term">
+      <div class="tbar"><i></i><i></i><i></i><span>student@kyberlab: ~ — Зертхана 1: bash</span></div>
+      <div class="tout" id="tout" aria-live="polite"></div>
+      <div class="tline"><label for="tin" id="tprompt">student@kyberlab:~$</label><input id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Терминал командасы"></div>
+      <div class="missions" id="missions"></div>
+    </div>
+    <div class="fsc">
+      <h3>Файл жүйесінің картасы</h3><p>Бәрі бір түбірден — <code style="background:#052611;color:#00ff66">/</code> басталады. Шабуылдаушы да, қорғаушы да алдымен осы қалталарды зерттейді.</p>
+      <svg id="fsTree" viewBox="0 0 400 330" role="img" aria-label="Linux қалталар ағашы"></svg>
+      <hr>
+      <h3>Рұқсаттар: rwx қалай оқылады</h3><p>Әр файлдың үш иесі бар: иесі, топ және басқалар. r=4, w=2, x=1.</p>
+      <svg id="permSvg" viewBox="0 0 400 150" role="img" aria-label="-rwxr-xr-- рұқсаттарының схемасы: иесі 7, топ 5, басқалар 4"></svg>
+    </div>
+  </div>
+  <h3 style="margin-top:40px">Командалар картасы</h3><p class="mut" style="margin:0">Картаны бас — команда терминалға жазылады, Enter бас.</p>
+  <div class="cmds" id="cmds"></div>
+  <h3 style="margin-top:40px">Киберқауіпсіздік дистрибутивтері</h3>
+  <div class="distro" id="distros"></div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.step{border:1.5px solid var(--line);border-radius:16px;padding:20px;position:relative}
+.step .n{font-weight:800;font-size:15px;color:var(--mut)}.step h3{margin:6px 0 8px}.step p{margin:0 0 10px;color:var(--mut);font-size:15px}
+.step ul{margin:0;padding-left:18px;font-size:15px}.step.cur{border-color:var(--g);box-shadow:inset 0 0 0 1.5px var(--g)}.step.fin{background:var(--card)}.step .pbar{height:6px;background:var(--card);border-radius:9px;margin-top:14px;overflow:hidden}.step .pbar i{display:block;height:100%;background:var(--g)}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="roadmap"><div class="w">
+  <h2>16 аптада — бастаушыдан пентестер мен SOC аналитигіне дейін</h2>
+  <p class="lead">Әр кезеңде алдымен теорияны оқы, модуль тестінен өт, содан кейін зертхана мен CTF-те практика жаса. Аптасына 6–8 сағат жеткілікті.</p>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<style>
+.mods{display:grid;gap:10px}
+.mod{border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+.mod summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 18px}
+.mod summary::-webkit-details-marker{display:none}
+.mod .num{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--card);color:var(--g)}.mod .num svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mod.done .num{background:var(--g);color:var(--gi)}
+.mod summary h3{margin:0;font-size:18px}.mod summary p{margin:2px 0 0;font-size:14px;color:var(--mut)}
+.mod[open]{border-color:var(--g)}.mod summary:hover .num{background:var(--acc);color:var(--ai)}
+.mbody{padding:4px 22px 22px;border-top:1px solid var(--line)}
+.mbody h4{font-size:17px;margin:22px 0 6px}.mbody p,.mbody li{max-width:78ch}.mbody ul,.mbody ol{padding-left:20px}.mbody li{margin:3px 0}
+.mbody table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}.mbody td,.mbody th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}.mbody th{background:var(--card)}
+.key{background:var(--card);border-left:4px solid var(--g);padding:12px 16px;border-radius:0 10px 10px 0;margin:18px 0}
+.quiz{margin-top:24px;border-top:2px dashed var(--line);padding-top:16px}
+.qq{margin:14px 0}.qq p{font-weight:700;margin:0 0 8px}
+.opts{display:grid;gap:6px}.opts button{text-align:left;font-weight:500;border:1.5px solid var(--line);min-height:44px;padding:8px 14px;height:auto}
+.opts button.ra{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}.opts button.wa{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.expl{font-size:14px;margin:6px 0 0;color:var(--mut)}
+</style>
+<section id="theory"><div class="w">
+  <h2>Теория: 12 модуль</h2>
+  <p class="lead">Әр модульдің соңында 3 сұрақ бар. Барлығына дұрыс жауап берсең, модуль аяқталады және +50 XP аласың.</p>
+  <div class="mods" id="mods"></div>
+</div></section>
+
+<style>
+.tr{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:22px;align-items:start}
+.decks{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.decks button{border-color:var(--line);min-height:40px;font-size:14px;padding:0 14px}.decks button.on{background:var(--g);color:var(--gi);border-color:var(--g)}
+.decks select{width:auto;min-height:40px;padding:6px 10px;font-size:15px}
+.card{border:2px solid var(--g);border-radius:6px;padding:24px;background:linear-gradient(180deg,rgba(0,255,102,.06),rgba(0,0,0,0) 60%);box-shadow:0 0 34px rgba(0,255,102,.14);min-height:360px;display:flex;flex-direction:column}
+.card .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:13px var(--mono);color:var(--mut)}
+.card .q{font-size:clamp(19px,2.4vw,24px);font-weight:700;margin:16px 0 18px;line-height:1.35;color:#eafff0}
+.dots{letter-spacing:3px;color:var(--g)}
+.card .opts{gap:8px}.card .opts button{display:flex;gap:12px;align-items:flex-start}.card .opts kbd{font:600 13px var(--mono);border:1px solid var(--line);border-radius:4px;padding:1px 7px;color:var(--g);flex:none;margin-top:2px}
+.card .nx{margin-top:16px;align-self:flex-start}
+.easy{border:1px dashed var(--g);background:rgba(0,255,102,.06);border-radius:6px;padding:14px 16px;margin:16px 0 6px}.easy b{color:var(--g);font-family:var(--mono)}.easy p{margin:6px 0 0}
+.tstat{display:grid;gap:10px;margin-bottom:12px}.tstat div{border:1px solid var(--line);border-radius:6px;padding:12px 14px}.tstat b{font:800 28px var(--mono);display:block;color:var(--g);line-height:1.2}
+.tbar2{height:14px;border:1.5px solid var(--g);border-radius:2px;margin-top:8px;overflow:hidden}.tbar2 i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--g) 0 10px,#00b347 10px 14px);width:0;transition:width .4s}
+@media(max-width:860px){.tr{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="train"><div class="w">
+  <div class="sechd"><div><h2>Жаттау режимі: жатталғанша қайтала</h2><p class="lead">Әр сұрақ <b>3 рет қатарынан</b> дұрыс жауап бергенде ғана «жатталды» болады. Қате жауап берсең, сұрақ 2–3 карточкадан кейін қайта шығады, оңай түсіндірмесімен бірге. Жауаптардың орны әр жолы ауысады — орнын емес, мағынасын есте сақтайсың. Модуль тесттері мен емтихандағы қателерің «Қателерім» бөліміне өзі түседі.</p></div>
+    <svg viewBox="0 0 230 170" aria-hidden="true"><rect x="40" y="36" width="120" height="86" rx="8" fill="#031a0b" stroke="#00cc52" stroke-width="2" transform="rotate(-8 100 79)"/><rect x="62" y="44" width="120" height="86" rx="8" fill="#000d05" stroke="#00ff66" stroke-width="3"/><text x="122" y="100" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="40" fill="#00ff66">?</text><path d="M196 86a76 60 0 1 1-30-50" fill="none" stroke="#00ff66" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9"/><path d="m160 24 10 14-16 4" fill="none" stroke="#00ff66" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="190" cy="138" r="18" fill="#00ff66"/><path d="m182 138 6 6 11-12" stroke="#000d05" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="decks" id="decks"></div>
+  <div class="tr">
+    <div class="card" id="card" aria-live="polite"></div>
+    <div>
+      <div class="tstat">
+        <div><span class="mut">Жатталды</span><b id="tsM">0</b><div class="tbar2"><i id="tsBar"></i></div></div>
+        <div><span class="mut">Үйреніп жатырсың</span><b id="tsL">0</b></div>
+        <div><span class="mut">Әлі көрмегенің</span><b id="tsN">0</b></div>
+      </div>
+      <p class="mut" style="font-size:14px">Пернетақта: 1–4 — жауап, Enter — келесі. Прогресс сақталады, ертең тоқтаған жерден жалғастырасың.</p>
+      <button id="deckReset">Бұл бөлімді нөлден бастау</button>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.tabs{display:flex;gap:6px;margin-bottom:18px}.tabs button{border-color:var(--line);white-space:nowrap;flex:none}.tabs button{display:inline-flex;align-items:center;gap:8px}.tabs button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.tabs button[aria-selected=true]{background:var(--g);color:var(--gi);border-color:var(--g)}
+.panel{border:1.5px solid var(--line);border-radius:16px;padding:22px}
+.panel[hidden]{display:none}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}@media(max-width:800px){.g2{grid-template-columns:minmax(0,1fr)}}
+.out{font:14px/1.5 var(--mono);background:var(--card);border-radius:10px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:48px}
+.sq{font:14px/1.5 var(--mono);background:#000;color:#b8ffcc;border-radius:10px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg{padding:12px 14px;border-radius:10px;margin-top:12px;font-weight:600}.msg.good{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}.msg.evil{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.fld{display:grid;gap:6px;margin-bottom:12px}.fld label{font-weight:600;font-size:14px}
+.tog{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}.tog button{border-color:var(--line)}.tog button.on{background:var(--g);color:var(--gi);border-color:var(--g)}
+.meter{height:12px;border-radius:99px;background:var(--card);overflow:hidden;margin:10px 0}.meter i{display:block;height:100%;width:0;transition:width .3s}
+.mail{border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}.mail .hd{font-size:14px;color:var(--mut)}.mail .sb{font-weight:800;margin:4px 0}.mail p{margin:6px 0 10px}
+.wl{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.wl span{font:13px var(--mono);padding:3px 8px;border-radius:6px;background:var(--card)}.wl span.t{background:var(--bad);color:#fff}.wl span.f{background:var(--ok);color:#fff}
+.logbox{max-height:300px;overflow:auto;font:12.5px/1.55 var(--mono);background:#000;color:#cfe6d8;border-radius:10px;padding:12px;white-space:pre}
+.labhd{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}.labhd h3{margin:0 0 6px}
+</style>
+<section id="labs"><div class="w">
+  <div class="sechd"><div><h2>Зертханалар: қолмен үйрен</h2><p class="lead">Әр зертханада шабуылдаушы қалай ойлайтынын көресің, содан кейін қорғаныс режимін қосып, сол шабуылдың қалай тоқтайтынын тексересің. Linux терминалы — жоғарыдағы «Linux» бөлімінде.</p></div><svg viewBox="0 0 230 170" aria-hidden="true"><rect x="12" y="26" width="128" height="104" rx="12" fill="#031a0b" stroke="#00cc52" stroke-width="2"/><rect x="12" y="26" width="128" height="20" rx="10" fill="#052611"/><g stroke-linecap="round" stroke-width="6"><path d="M30 66h40" stroke="#00ff66"/><path d="M30 84h70" stroke="#0a4a22"/><path d="M30 102h52" stroke="#0a4a22"/></g><path d="M150 36h42M158 36v36l-31 54a10 10 0 0 0 9 15h70a10 10 0 0 0 9-15l-31-54V36" fill="#00ff66" stroke="#000d05" stroke-width="4" stroke-linejoin="round"/><path d="M137 112h82l8 14a9 9 0 0 1-8 13h-82a9 9 0 0 1-8-13Z" fill="#00b347"/><circle cx="168" cy="100" r="5" fill="#00b347"/><circle cx="182" cy="86" r="3.5" fill="#00b347"/><circle cx="160" cy="124" r="4" fill="#00ff66"/></svg></div>
+  <div class="tabs scroll" role="tablist" id="labTabs"></div>
+  <div id="labPanels">
+
+  <div class="panel" id="lab-pass" role="tabpanel">
+    <div class="labhd"><h3>Құпиясөз беріктігі және бұзу уақыты</h3><span class="tag" id="ls-pass">+40 XP</span></div>
+    <p class="mut">Құпиясөз енгіз — энтропия мен бұзу уақытын есептейміз. Ештеңе ешқайда жіберілмейді. Шын құпиясөзіңді жазба, ұқсасын ойлап тап.</p>
+    <div class="g2">
+      <div>
+        <div class="fld"><label for="passTest">Тексерілетін құпиясөз</label><input id="passTest" type="text" autocomplete="off" placeholder="мысалы: Almaty2026!"></div>
+        <div class="meter"><i id="pMeter"></i></div>
+        <div id="pVerdict" style="font-weight:800;font-size:20px">—</div>
+        <ul id="pTips" style="padding-left:18px;font-size:15px"></ul>
+      </div>
+      <div class="out" id="pStats">Энтропия, таңбалар жиыны және бұзу уақыты осында шығады.</div>
+    </div>
+  </div>
+
+  <div class="panel" id="lab-crypto" role="tabpanel" hidden>
+    <div class="labhd"><h3>Шифрлар мен кодтау зертханасы</h3><span class="tag" id="ls-crypto">+40 XP</span></div>
+    <p class="mut">Base64, Hex, екілік, ROT13, Цезарь, XOR және SHA-256. CTF тапсырмаларын шешуге осы құралды пайдалан. Кодтау ≠ шифрлау ≠ хэштеу — айырмашылығын өзің көр.</p>
+    <div class="g2">
+      <div>
+        <div class="fld"><label for="cIn">Кіріс мәтін</label><textarea id="cIn" rows="4" placeholder="Сәлем, хакер!"></textarea></div>
+        <div class="fld"><label for="cOp">Операция</label><select id="cOp">
+          <option value="b64e">Base64 — кодтау</option><option value="b64d">Base64 — декодтау</option>
+          <option value="hexe">Hex — кодтау</option><option value="hexd">Hex — декодтау</option>
+          <option value="bine">Екілік — кодтау</option><option value="bind">Екілік — декодтау</option>
+          <option value="rot13">ROT13</option><option value="caesar">Цезарь (ығысу)</option><option value="brute">Цезарь — барлық 25 ығысу (brute force)</option>
+          <option value="xor">XOR (кілт байты, hex кіріс)</option><option value="urle">URL — кодтау</option><option value="urld">URL — декодтау</option><option value="sha">SHA-256 хэш</option>
+        </select></div>
+        <div class="fld"><label for="cKey">Кілт / ығысу (Цезарь үшін сан, XOR үшін 0–255)</label><input id="cKey" value="3" inputmode="numeric"></div>
+        <button class="pri" id="cRun">Орындау</button>
+      </div>
+      <div><div class="fld"><label>Нәтиже</label><div class="out" id="cOut">—</div></div><p class="mut" style="font-size:14px" id="cNote"></p></div>
+    </div>
+  </div>
+
+  <div class="panel" id="lab-sqli" role="tabpanel" hidden>
+    <div class="labhd"><h3>SQL инъекция: кіру формасын айналып өту</h3><span class="tag" id="ls-sqli">+40 XP</span></div>
+    <p class="mut">Осал сайт пайдаланушы енгізгенін тікелей SQL сұранысқа жапсырады. Мақсат: құпиясөзді білмей <code>admin</code> болып кіру. Кеңес: тырнақша <code>'</code> енгізіп көр, сосын әрқашан ақиқат шартты ойла. Содан кейін «Қорғалған» режимге ауыстырып, сол payload-ты қайталап көр.</p>
+    <div class="tog" id="sqlMode"><button class="on" data-m="v">Осал режим</button><button data-m="s">Қорғалған режим (параметрленген сұраныс)</button></div>
+    <div class="g2">
+      <form id="sqlForm" autocomplete="off">
+        <div style="border:1.5px solid var(--line);border-radius:12px;padding:18px">
+          <b>QazShop · Әкімші панелі</b>
+          <div class="fld" style="margin-top:12px"><label for="sqlUser">Логин</label><input id="sqlUser" autocomplete="off"></div>
+          <div class="fld"><label for="sqlPass">Құпиясөз</label><input id="sqlPass" type="text" autocomplete="off"></div>
+          <button class="pri" type="submit">Кіру</button>
+        </div>
+      </form>
+      <div><div class="fld"><label>Сервердегі SQL сұраныс</label><div class="sq" id="sqlQ">SELECT * FROM users WHERE username = '' AND password = ''</div></div><div id="sqlRes"></div></div>
+    </div>
+  </div>
+
+  <div class="panel" id="lab-xss" role="tabpanel" hidden>
+    <div class="labhd"><h3>XSS: пікір қалдыру формасы</h3><span class="tag" id="ls-xss">+40 XP</span></div>
+    <p class="mut">Сайт пікірді HTML ретінде көрсетеді. Бұл симуляция: скрипт шынымен іске қосылмайды, бірақ осал браузер не істейтінін көрсетеміз. Кеңес: <code>&lt;script&gt;</code> тегін немесе <code>&lt;img src=x onerror=...&gt;</code> қолданып көр.</p>
+    <div class="tog" id="xssMode"><button class="on" data-m="v">Осал режим (innerHTML)</button><button data-m="s">Қорғалған режим (экрандау + CSP)</button></div>
+    <div class="g2">
+      <div><div class="fld"><label for="xssIn">Пікір</label><textarea id="xssIn" rows="4" placeholder="Керемет мақала!"></textarea></div><button class="pri" id="xssGo">Жариялау</button></div>
+      <div><div class="fld"><label>Браузер көретін HTML</label><div class="sq" id="xssHtml">—</div></div><div id="xssRes"></div></div>
+    </div>
+  </div>
+
+  <div class="panel" id="lab-phish" role="tabpanel" hidden>
+    <div class="labhd"><h3>Фишингті тап: 6 хат</h3><span class="tag" id="ls-phish">+40 XP · 5/6 дұрыс</span></div>
+    <p class="mut">Әр хатты оқып, шешім қабыл: фишинг пе, қауіпсіз бе? Жіберушінің доменіне, шұғылдыққа, сілтемеге және не сұрайтынына қара. Барлық компания аттары ойдан алынған.</p>
+    <div id="mails"></div><div id="phishScore" style="font-weight:800"></div>
+  </div>
+
+  <div class="panel" id="lab-log" role="tabpanel" hidden>
+    <div class="labhd"><h3>Blue team: SSH логын талда</h3><span class="tag" id="ls-log">+40 XP</span></div>
+    <p class="mut">Сен SOC аналитигісің. web01 серверінде түнде күдікті белсенділік болды. Логты оқып, үш сұраққа жауап бер. Терминалда да талдай аласың: <code>grep Failed /var/log/auth.log | cut -d' ' -f11 | sort | uniq -c</code></p>
+    <div class="logbox" id="logBox"></div>
+    <div class="g2" style="margin-top:16px">
+      <div>
+        <div class="fld"><label for="lq1">1. Brute force жасаған IP мекенжайы қандай?</label><input id="lq1" placeholder="x.x.x.x"></div>
+        <div class="fld"><label for="lq2">2. Осы IP-ден неше сәтсіз кіру әрекеті болды?</label><input id="lq2" inputmode="numeric"></div>
+        <div class="fld"><label for="lq3">3. Шабуылдаушы қай аккаунтқа сәтті кірді?</label><input id="lq3"></div>
+        <button class="pri" id="logCheck">Тексеру</button>
+      </div>
+      <div id="logRes" class="mut">Жауаптарыңды енгізіп, тексер. Сосын инцидентке қалай жауап беру керегін көресің.</div>
+    </div>
+  </div>
+
+  <div class="panel" id="lab-hash" role="tabpanel" hidden>
+    <div class="labhd"><h3>Хэш бұзу: сөздік шабуылы және тұз</h3><span class="tag" id="ls-hash">+40 XP</span></div>
+    <p class="mut">Деректер қорынан SHA-256 хэш ағып кетті. Хэшті кері айналдыру мүмкін емес, бірақ танымал құпиясөздерді хэштеп, салыстыруға болады — hashcat пен John the Ripper осылай жұмыс істейді.</p>
+    <div class="fld"><label>Мақсатты хэш</label><div class="out" id="hTarget"></div></div>
+    <button class="pri" id="hRun">Сөздік шабуылын бастау</button>
+    <div class="wl" id="hList"></div><div id="hRes"></div>
+    <h4 style="margin-top:26px">Тұз (salt) неге көмектеседі?</h4>
+    <div class="g2">
+      <div><div class="fld"><label for="saltIn">Құпиясөз</label><input id="saltIn" value="sunshine"></div><button id="saltGo">Екі түрлі тұзбен хэштеу</button></div>
+      <div class="out" id="saltOut">Бір құпиясөз + әртүрлі тұз = мүлде басқа хэш. Сондықтан дайын кестелер (rainbow tables) жұмыс істемейді.</div>
+    </div>
+  </div>
+
+  <div class="panel" id="lab-term" role="tabpanel" hidden>
+    <div class="labhd"><h3>Linux терминалы</h3><span class="tag" id="ls-term">6 миссия · +90 XP</span></div>
+    <p>Терминал «Linux» бөлімінде орналасқан. <code>help</code> деп жаз — командалар тізімі шығады, <code>missions</code> — тапсырмалар. Барлық 6 миссияны орындасаң, зертхана аяқталады.</p>
+    <p class="mut">Пайдалы командалар: <code>ls -la</code>, <code>cd</code>, <code>cat</code>, <code>find / -name "*.txt"</code>, <code>grep -i failed /var/log/auth.log</code>, <code>nmap 10.10.10.5</code>, <code>curl http://10.10.10.5/robots.txt</code>, <code>man nmap</code>. ↑ ↓ — тарих, Tab — автотолтыру.</p>
+    <a class="btn" href="#linux" style="display:inline-flex;align-items:center;text-decoration:none">Терминалға өту</a>
+  </div>
+
+  </div>
+</div></section>
+
+<style>
+.ctfg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ch{border:1.5px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.ch.solved{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 6%,transparent)}
+.ch .top{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;color:var(--mut)}
+.ch h3{margin:0;font-size:17px}.ch p{margin:0;font-size:14.5px}
+.ch .data{font:13px/1.5 var(--mono);background:var(--card);padding:8px 10px;border-radius:8px;overflow-wrap:anywhere;white-space:pre-wrap}
+.ch form{display:flex;gap:6px;margin-top:auto}.ch form input{font-family:var(--mono);font-size:16px}.ch form button{flex:none}
+.ch details{font-size:14px;color:var(--mut)}
+.score{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap;margin-bottom:18px}.score b{font-size:44px;background:var(--acc);color:var(--ai);padding:0 14px;border-radius:10px;line-height:1.2}
+@media(max-width:1000px){.ctfg{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.ctfg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="ctf"><div class="w">
+  <div class="sechd"><div><h2>CTF: Capture The Flag</h2><p class="lead">Әр тапсырмада жасырын флаг бар, форматы <code>KZCTF{...}</code>. Криптография, веб, форензика, Linux және OSINT санаттары. Кейбіреулері зертханалар мен терминал арқылы шешіледі.</p></div><svg viewBox="0 0 230 170" aria-hidden="true"><path d="M6 158 82 58l38 48 32-34 74 86Z" fill="#0a4a22" stroke="#00cc52" stroke-width="2"/><path d="M82 58l18 24-10-4-8 8-8-8-10 4Z" fill="#00ff66"/><path d="M152 72V14" stroke="#00cc52" stroke-width="5" stroke-linecap="round"/><path d="M154 16h58l-13 15 13 15h-58Z" fill="#00ff66" stroke="#000d05" stroke-width="3" stroke-linejoin="round"/><text x="160" y="36" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11" fill="#000d05">KZ{}</text><circle cx="40" cy="40" r="22" fill="none" stroke="#00b347" stroke-width="4"/><circle cx="40" cy="40" r="11" fill="none" stroke="#00b347" stroke-width="4"/><circle cx="40" cy="40" r="4" fill="#00b347"/></svg></div>
+  <div class="score"><b id="ctfPts">0</b><span class="mut" id="ctfOf">ұпай</span></div>
+  <div class="ctfg" id="ctfGrid"></div>
+</div></section>
+
+<style>
+#examBox .qq{border:1.5px solid var(--line);border-radius:12px;padding:14px 16px}
+#examBox .qq label{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-radius:8px;cursor:pointer}#examBox .qq label:hover{background:var(--card)}
+#examBox input[type=radio]{width:20px;height:20px;flex:none;margin-top:3px;accent-color:#00b347}
+.cert{border:3px solid var(--g);border-radius:18px;padding:30px;text-align:center;background:linear-gradient(var(--bg),var(--bg)) padding-box;max-width:720px;margin:20px auto 0}
+.cert .big{font-size:clamp(26px,4vw,38px);font-weight:800;line-height:1.1;margin:10px 0}.cert .seal{display:inline-block;background:var(--acc);color:var(--ai);font-weight:800;padding:6px 16px;border-radius:99px}
+</style>
+<section id="exam"><div class="w">
+  <div class="sechd"><div><h2>Қорытынды емтихан</h2><p class="lead">Барлық модуль бойынша кездейсоқ 20 сұрақ. 80% (16/20) жинасаң — сертификат пен +200 XP. Әр әрекетте сұрақтар ауысады.</p></div><svg viewBox="0 0 230 170" aria-hidden="true"><rect x="16" y="18" width="180" height="128" rx="12" fill="#031a0b" stroke="#000d05" stroke-width="4"/><rect x="28" y="30" width="156" height="104" rx="6" fill="none" stroke="#00ff66" stroke-width="3"/><g stroke-linecap="round" stroke-width="6"><path d="M50 58h112" stroke="#00ff66"/><path d="M62 78h88" stroke="#5f9e74"/><path d="M70 96h56" stroke="#5f9e74"/></g><path d="M170 136l-10 28 14-7 8 12 5-30M196 136l10 28-14-7-8 12" fill="#00b347"/><circle cx="183" cy="126" r="26" fill="#00ff66" stroke="#000d05" stroke-width="4"/><path d="m171 126 8 8 15-16" stroke="#000d05" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="row" style="align-items:center;margin-bottom:16px"><button class="pri" id="examStart">Емтиханды бастау</button><span class="mut" id="examBest"></span></div>
+  <form id="examBox"></form>
+  <div id="examRes"></div>
+</div></section>
+
+<style>
+.gl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}.gl div{padding:12px 0;border-bottom:1px solid var(--line)}.gl b{display:block}.gl span{color:var(--mut);font-size:15px}
+@media(max-width:700px){.gl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="glossary"><div class="w">
+  <h2>Киберқауіпсіздік сөздігі</h2>
+  <p class="lead">Кәсіби мамандар күнде қолданатын терминдер — ағылшынша атауы және қазақша түсіндірмесі.</p>
+  <div class="fld" style="max-width:420px"><label for="glQ">Іздеу</label><input id="glQ" placeholder="мысалы: фишинг, SIEM, salt"></div>
+  <div class="gl" id="glList"></div>
+</div></section>
+
+<style>
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.res a{display:block;text-decoration:none;border:1.5px solid var(--line);border-radius:14px;padding:16px}.res a:hover{border-color:var(--g)}.res a b{display:block;font-size:17px}.res a span{color:var(--mut);font-size:14.5px}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:30px}.roles div{background:var(--card);border-radius:14px;padding:16px 18px}.roles b{font-size:17px}.roles p{margin:4px 0 0;font-size:15px;color:var(--mut)}
+.cbar{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center;margin:8px 0;font-size:15px}.cbar i{display:block;height:24px;border-radius:6px;background:linear-gradient(90deg,#00ff66,#00b347)}.cbar em{font-style:normal;font-size:13px;color:var(--mut)}
+@media(max-width:900px){.res{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.res,.roles{grid-template-columns:minmax(0,1fr)}.cbar{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="resources"><div class="w">
+  <h2>Мансап, сертификаттар және жалғастыру</h2>
+  <p class="lead">Осы платформадан кейін нақты дағдыны шыңдайтын тегін және ақылы ресурстар. Алдымен TryHackMe мен OverTheWire, кейін PortSwigger мен Hack The Box.</p>
+  <h3>Сертификаттар — қиындық деңгейі бойынша</h3>
+  <div id="certs"></div>
+  <div class="roles" id="roles"></div>
+  <h3 style="margin-top:34px">Практика платформалары</h3>
+  <div class="res" id="resList"></div>
+</div></section>
+
+<style>footer{background:#000d05;color:#5f9e74;padding:30px 0 44px;font-size:14px}footer .w{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}footer button{background:transparent;color:#c9ffd9;border-color:#2f6a4c}footer button:hover{background:#052611}</style>
+<footer><div class="w"><span style="max-width:70ch">QyranShield — оқу мақсатындағы платформа. Барлық зертханалар браузердегі симуляция; IP мекенжайлары, сайттар, хаттар мен компаниялар ойдан алынған. Прогресс осы браузерде сақталады.</span><button id="resetBtn">Прогресті тазалау</button></div></footer>
+
+<script>
+{
+/* ===================== DATA ===================== */
+const M=[
+{n:'Киберқауіпсіздік негіздері',lvl:'Бастауыш',t:'25 мин',b:`
+<p>Киберқауіпсіздік — компьютерлерді, желілерді, бағдарламаларды және деректерді рұқсатсыз қол жеткізуден, өзгертуден және жойылудан қорғау. Кез келген маман алдымен үш сұраққа жауап береді: <b>нені</b> қорғаймыз, <b>кімнен</b> қорғаймыз және <b>қалай</b> қорғаймыз.</p>
+<h4>CIA үштігі — бәрінің іргетасы</h4>
+<ul><li><b>Құпиялылық (Confidentiality)</b> — ақпаратты тек рұқсаты барлар көреді. Құралдары: шифрлау, қол жеткізуді басқару, MFA.</li>
+<li><b>Тұтастық (Integrity)</b> — деректер рұқсатсыз өзгертілмейді. Құралдары: хэш, цифрлық қолтаңба, нұсқаларды бақылау.</li>
+<li><b>Қолжетімділік (Availability)</b> — жүйе қажет кезде жұмыс істейді. Қауіптері: DDoS, ransomware, апат. Қорғаныс: резервтеу, сақтық көшірме.</li></ul>
+<p>Бұған <b>AAA</b> қосылады: Authentication (сен кімсің?), Authorization (не істеуге рұқсатың бар?), Accounting (не істедің — журнал).</p>
+<h4>Негізгі терминдер</h4>
+<table><tr><th>Термин</th><th>Мағынасы</th><th>Мысал</th></tr>
+<tr><td>Актив</td><td>Қорғауға тұрарлық нәрсе</td><td>Клиенттер базасы, сервер</td></tr>
+<tr><td>Осалдық</td><td>Жүйедегі әлсіз жер</td><td>Жаңартылмаған WordPress</td></tr>
+<tr><td>Қауіп</td><td>Осалдықты пайдалана алатын адам не оқиға</td><td>Кибер-қылмыскер тобы</td></tr>
+<tr><td>Эксплойт</td><td>Осалдықты пайдалану тәсілі</td><td>SQL инъекция payload</td></tr>
+<tr><td>Тәуекел</td><td>Ықтималдық × әсер</td><td>Жоғары ықтималдық + үлкен зиян = маңызды тәуекел</td></tr></table>
+<h4>Шабуылдаушылар кім?</h4>
+<ul><li><b>Script kiddie</b> — дайын құралдарды түсінбей қолданатын әуесқой.</li><li><b>Кибер-қылмыскер</b> — ақша үшін: ransomware, карта ұрлау, алаяқтық.</li><li><b>Хактивист</b> — саяси не әлеуметтік мақсатпен.</li><li><b>APT</b> (Advanced Persistent Threat) — мемлекет қолдайтын, ұзақ уақыт жасырын жұмыс істейтін топтар.</li><li><b>Инсайдер</b> — ұйым ішіндегі қызметкер. Ең қауіптілерінің бірі, себебі қол жеткізу құқығы бар.</li></ul>
+<h4>Хакерлердің «қалпақтары»</h4>
+<p><b>White hat</b> — рұқсатпен тексеріп, осалдықты түзетуге көмектеседі (пентестер, bug bounty). <b>Black hat</b> — рұқсатсыз, зиян келтіру үшін. <b>Grey hat</b> — рұқсатсыз кіреді, бірақ зиян мақсаты жоқ; бұл да заң бұзушылық.</p>
+<h4>Cyber Kill Chain — шабуылдың 7 кезеңі</h4>
+<ol><li>Барлау (Reconnaissance) — нысан туралы ақпарат жинау</li><li>Қаруландыру (Weaponization) — эксплойт + payload дайындау</li><li>Жеткізу (Delivery) — фишинг хат, USB, веб-сайт</li><li>Эксплуатация — осалдықты іске қосу</li><li>Орнату — жүйеде бекіну (backdoor)</li><li>Басқару (C2) — шабуылдаушы серверімен байланыс</li><li>Мақсатқа әрекет — деректер ұрлау, шифрлау</li></ol>
+<p>Қорғаушының мақсаты — тізбекті мүмкіндігінше ерте үзу.</p>
+<div class="key"><b>Defense in depth (терең қорғаныс):</b> бір қорғаныс жеткіліксіз. Қабаттар: адамдарды оқыту → физикалық қауіпсіздік → желі (firewall) → хост (антивирус, EDR) → қосымша (қауіпсіз код) → деректер (шифрлау). Бір қабат құласа, келесісі ұстап қалады.</div>`,
+q:[['Деректердің рұқсатсыз өзгертілмеуі CIA үштігінің қай бөлігі?',['Құпиялылық','Тұтастық','Қолжетімділік','Аутентификация'],1,'Тұтастық (Integrity) деректердің дұрыс әрі өзгертілмеген күйін қамтамасыз етеді.'],
+['Тәуекелді қалай бағалайды?',['Осалдықтар саны × қызметкерлер','Ықтималдық × әсер','Шабуыл уақыты × құны','Қауіп + эксплойт'],1,'Тәуекел = оқиғаның болу ықтималдығы × оның әсері (зиян).'],
+['Компанияның рұқсатымен жүйені тексеріп, осалдықтарды хабарлайтын маман кім?',['Black hat','Grey hat','White hat','Script kiddie'],2,'White hat — этикалық хакер, жазбаша рұқсатпен жұмыс істейді.']]},
+
+{n:'Компьютерлік желілер',lvl:'Бастауыш',t:'35 мин',b:`
+<p>Шабуылдардың басым бөлігі желі арқылы өтеді. Пакеттің қалай жүретінін түсінбесең, оны қорғай да, тексере де алмайсың.</p>
+<h4>OSI моделі — 7 деңгей</h4>
+<table><tr><th>№</th><th>Деңгей</th><th>Не істейді</th><th>Мысал / шабуыл</th></tr>
+<tr><td>7</td><td>Қолданбалы</td><td>Пайдаланушы протоколдары</td><td>HTTP, DNS · SQLi, XSS</td></tr>
+<tr><td>6</td><td>Ұсыну</td><td>Кодтау, шифрлау</td><td>TLS, JPEG</td></tr>
+<tr><td>5</td><td>Сеанс</td><td>Сеансты басқару</td><td>Session hijacking</td></tr>
+<tr><td>4</td><td>Көлік</td><td>Порттар, сенімділік</td><td>TCP, UDP · SYN flood</td></tr>
+<tr><td>3</td><td>Желілік</td><td>IP мекенжай, маршрут</td><td>IP spoofing</td></tr>
+<tr><td>2</td><td>Арналық</td><td>MAC мекенжай, коммутатор</td><td>ARP spoofing, MITM</td></tr>
+<tr><td>1</td><td>Физикалық</td><td>Кабель, радио</td><td>Кабельге қосылу, кедергі</td></tr></table>
+<p>Практикада көбіне <b>TCP/IP</b> моделі (4 деңгей): Арналық → Интернет → Көлік → Қолданбалы.</p>
+<h4>IP мекенжайлар</h4>
+<p>IPv4 — 4 октет, мысалы <code>192.168.1.10</code>. Жеке (private) ауқымдар интернетте маршрутталмайды: <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, <code>192.168.0.0/16</code>. <code>/24</code> — маска, бір желіде 254 хост. <code>127.0.0.1</code> — өз компьютерің (localhost).</p>
+<h4>TCP мен UDP</h4>
+<p><b>TCP</b> байланыс орнатады — үш қадамды қол алысу: <code>SYN → SYN-ACK → ACK</code>. Сенімді, ретті (веб, SSH, пошта). <b>UDP</b> байланыссыз, жылдам, бірақ кепілдіксіз (DNS, видео, ойындар). nmap-тың SYN сканері осы қол алысуды аяқтамай, порттың ашықтығын анықтайды.</p>
+<h4>Жаттау керек порттар</h4>
+<table><tr><th>Порт</th><th>Сервис</th><th>Қауіпсіздік ескертпесі</th></tr>
+<tr><td>21</td><td>FTP</td><td>Шифрланбайды, anonymous кіру қаупі</td></tr>
+<tr><td>22</td><td>SSH</td><td>Brute force нысаны; кілтпен кіру қауіпсіз</td></tr>
+<tr><td>23</td><td>Telnet</td><td>Ашық мәтін — қолданба</td></tr>
+<tr><td>25</td><td>SMTP</td><td>Пошта, спам релей</td></tr>
+<tr><td>53</td><td>DNS</td><td>DNS spoofing, туннельдеу</td></tr>
+<tr><td>80 / 443</td><td>HTTP / HTTPS</td><td>Веб-шабуылдардың негізгі есігі</td></tr>
+<tr><td>445</td><td>SMB</td><td>WannaCry осы арқылы таралды</td></tr>
+<tr><td>3306</td><td>MySQL</td><td>Интернетке ашық тұрмауы керек</td></tr>
+<tr><td>3389</td><td>RDP</td><td>Ransomware топтарының сүйікті кіру нүктесі</td></tr></table>
+<h4>DNS және HTTP</h4>
+<p>DNS домен атын IP-ге айналдырады (<code>example.kz → 93.184.216.34</code>). HTTP сұраныс әдістері: GET, POST, PUT, DELETE. Жауап кодтары: 200 OK, 301 бағыттау, 403 тыйым, 404 табылмады, 500 сервер қатесі. <b>HTTPS</b> = HTTP + TLS: трафик шифрланады және сервер сертификатпен расталады.</p>
+<div class="key">Практика: терминалда <code>ifconfig</code>, <code>ping 10.10.10.5</code> және <code>nmap 10.10.10.5</code> командаларын орында. Wireshark бағдарламасымен өз трафигіңді қарап көр.</div>`,
+q:[['HTTPS стандартты түрде қай портта жұмыс істейді?',['80','22','443','8080'],2,'HTTP — 80, HTTPS — 443.'],
+['TCP байланысы қалай орнатылады?',['ACK → SYN → FIN','SYN → SYN-ACK → ACK','GET → 200 OK','SYN → RST'],1,'Үш қадамды қол алысу: SYN, SYN-ACK, ACK.'],
+['Қай мекенжай жеке (private) ауқымға жатады?',['8.8.8.8','192.168.1.5','185.220.101.47','1.1.1.1'],1,'192.168.0.0/16 — жеке ауқым, интернетте маршрутталмайды.']]},
+
+{n:'Linux және командалық жол',lvl:'Бастауыш',t:'35 мин',b:`
+<p>Серверлердің көпшілігі Linux-та жұмыс істейді, ал хакерлердің негізгі құралдары Kali Linux пен Parrot OS-те жиналған. Терминалсыз киберқауіпсіздік жоқ.</p>
+<h4>Негізгі командалар</h4>
+<table><tr><th>Команда</th><th>Не істейді</th></tr>
+<tr><td><code>pwd</code>, <code>ls -la</code>, <code>cd</code></td><td>Қайдамын, не бар (жасырын файлдармен), қалтаға өту</td></tr>
+<tr><td><code>cat</code>, <code>less</code>, <code>head</code>, <code>tail -f</code></td><td>Файлды оқу, логты нақты уақытта бақылау</td></tr>
+<tr><td><code>grep -i "error" file</code></td><td>Мәтін ішінен іздеу</td></tr>
+<tr><td><code>find / -name "*.conf"</code></td><td>Файл іздеу</td></tr>
+<tr><td><code>chmod</code>, <code>chown</code></td><td>Рұқсаттар мен иесін өзгерту</td></tr>
+<tr><td><code>ps aux</code>, <code>ss -tulpn</code></td><td>Процестер және тыңдап тұрған порттар</td></tr>
+<tr><td><code>sudo</code></td><td>Әкімші (root) құқығымен орындау</td></tr>
+<tr><td><code>curl</code>, <code>wget</code>, <code>ssh</code></td><td>Веб сұраныс, жүктеу, қашықтан кіру</td></tr></table>
+<h4>Құбырлар (pipe) мен бағыттау</h4>
+<p><code>|</code> бір команданың нәтижесін келесісіне береді: <code>cat auth.log | grep Failed | wc -l</code> — сәтсіз кірулер саны. <code>&gt;</code> файлға жазады, <code>&gt;&gt;</code> соңына қосады.</p>
+<h4>Рұқсаттар</h4>
+<p><code>-rwxr-xr--</code>: иесі (rwx), топ (r-x), басқалар (r--). Сандық түрі: r=4, w=2, x=1. <code>chmod 755</code> = иесіне барлығы, қалғандарға оқу мен орындау. <code>644</code> — кәдімгі файл. <b>SUID</b> биті бар бағдарлама иесінің (жиі root) құқығымен іске қосылады — артықшылықты көтеру (privilege escalation) кезінде бірінші іздейтін нәрсе: <code>find / -perm -4000 2>/dev/null</code>.</p>
+<h4>Маңызды файлдар</h4>
+<ul><li><code>/etc/passwd</code> — пайдаланушылар тізімі (бәрі оқи алады)</li><li><code>/etc/shadow</code> — құпиясөз хэштері (тек root)</li><li><code>/var/log/auth.log</code> — кіру журналы</li><li><code>~/.ssh/</code> — SSH кілттері</li><li><code>/tmp</code> — бәрі жаза алатын уақытша қалта</li></ul>
+<div class="key">Практика: беттің басындағы терминалда 6 миссияны орында. Кейін OverTheWire Bandit ойынының 0–15 деңгейлерін өт — бұл ең жақсы тегін Linux жаттығуы.</div>`,
+q:[['chmod 755 нені білдіреді?',['Барлығына толық құқық','Иесіне rwx, топ пен басқаларға r-x','Тек иесі оқи алады','Ешкім орындай алмайды'],1,'7=rwx, 5=r-x. Иесі бәрін істейді, қалғандары оқиды және орындайды.'],
+['Жасырын (нүктемен басталатын) файлдарды қай команда көрсетеді?',['ls','ls -a','cat -a','pwd -h'],1,'ls -a барлық файлдарды, соның ішінде .secret сияқты жасырындарды көрсетеді.'],
+['Linux-та құпиясөз хэштері қай файлда сақталады?',['/etc/passwd','/etc/shadow','/var/log/auth.log','/home/hash'],1,'/etc/shadow тек root-қа оқылады және хэштерді сақтайды.']]},
+
+{n:'Криптография',lvl:'Орта',t:'40 мин',b:`
+<p>Криптография — деректерді құпия, тұтас және шынайы ету ғылымы. Алдымен үш ұғымды шатастырма:</p>
+<table><tr><th></th><th>Кодтау</th><th>Шифрлау</th><th>Хэштеу</th></tr>
+<tr><td>Мақсаты</td><td>Форматты өзгерту</td><td>Құпиялылық</td><td>Тұтастық, құпиясөз сақтау</td></tr>
+<tr><td>Кілт керек пе?</td><td>Жоқ</td><td>Иә</td><td>Жоқ</td></tr>
+<tr><td>Кері қайтару</td><td>Кез келген адам</td><td>Тек кілт иесі</td><td>Мүмкін емес (бір бағытты)</td></tr>
+<tr><td>Мысал</td><td>Base64, Hex, URL</td><td>AES, RSA, ChaCha20</td><td>SHA-256, bcrypt, Argon2</td></tr></table>
+<h4>Симметриялы шифрлау</h4>
+<p>Бір кілт шифрлайды да, ашады да. Жылдам, көлемді деректерге ыңғайлы. Стандарты — <b>AES</b> (128/256 бит). Мәселесі: кілтті екінші тарапқа қалай қауіпсіз жеткізу?</p>
+<h4>Асимметриялы шифрлау</h4>
+<p>Екі кілт: <b>ашық кілт</b> (бәріне таратылады) шифрлайды, <b>жабық кілт</b> (тек сенде) ашады. RSA, ECC. Баяу, сондықтан тек кілт алмасу мен қолтаңбаға қолданылады. <b>Diffie-Hellman</b> — ашық арна арқылы ортақ құпия кілт жасау.</p>
+<h4>Хэш функциялары</h4>
+<p>Кез келген өлшемдегі деректен тұрақты ұзындықтағы «саусақ ізі» жасайды. Бір әріп өзгерсе — хэш толық өзгереді (көшкін эффектісі). <b>MD5 және SHA-1 бұзылған</b> — коллизиялар табылған. Файл тұтастығына SHA-256 қолдан.</p>
+<h4>Құпиясөздерді қалай сақтау керек</h4>
+<ul><li>Ешқашан ашық мәтінмен емес, ешқашан жай SHA-256 немесе MD5-пен де емес.</li><li><b>Тұз (salt)</b> — әр пайдаланушыға бөлек кездейсоқ мән, rainbow table-ды пайдасыз етеді.</li><li><b>Баяу хэш</b>: Argon2id, bcrypt, scrypt — әр болжамды қымбат етеді, GPU-мен бұзуды баяулатады.</li></ul>
+<h4>Цифрлық қолтаңба және PKI</h4>
+<p>Жіберуші хабардың хэшін өз жабық кілтімен қолтаңбалайды; кез келген адам ашық кілтпен тексереді. Бұл тұтастық пен авторлықты дәлелдейді. <b>PKI</b> — сертификаттар жүйесі: сенімді орталық (CA) «бұл ашық кілт шынымен осы доменге тиесілі» деп растайды. HTTPS осыған негізделген: TLS асимметриялы криптографиямен кілт алмасады, содан кейін трафикті AES-пен шифрлайды.</p>
+<div class="key">Практика: Шифрлар зертханасында бір мәтінді Base64-пен кодтап, SHA-256-мен хэштеп көр. Хэш зертханасында тұздың әсерін тексер. CTF-тің Crypto санатын шеш.</div>`,
+q:[['Base64 — бұл...',['Күшті шифрлау','Кодтау, оны кез келген адам кері қайтара алады','Хэш функциясы','Асимметриялы алгоритм'],1,'Base64 кілтсіз кодтау ғана, ол ештеңені жасырмайды.'],
+['Құпиясөздерді сақтаудың ең дұрыс тәсілі?',['MD5 хэш','Ашық мәтін, бірақ жабық серверде','Тұзы бар Argon2id немесе bcrypt','AES-пен шифрлау'],2,'Тұз + баяу хэш функциясы — қазіргі стандарт.'],
+['RSA қандай алгоритм?',['Симметриялы','Асимметриялы','Хэш','Кодтау'],1,'RSA ашық және жабық кілт жұбын қолданады.']]},
+
+{n:'Веб-қосымшалар қауіпсіздігі',lvl:'Орта',t:'50 мин',b:`
+<p>Веб — ең көп шабуылданатын бет. Bug bounty бағдарламаларындағы табыстың басым бөлігі веб осалдықтарынан келеді.</p>
+<h4>OWASP Top 10:2025</h4>
+<table><tr><th>Код</th><th>Санат</th></tr>
+<tr><td>A01</td><td>Broken Access Control — қол жеткізуді бақылаудың бұзылуы (IDOR, SSRF енді осында)</td></tr>
+<tr><td>A02</td><td>Security Misconfiguration — қате баптаулар</td></tr>
+<tr><td>A03</td><td>Software Supply Chain Failures — жеткізу тізбегіндегі ақаулар (жаңа)</td></tr>
+<tr><td>A04</td><td>Cryptographic Failures — криптографиялық қателер</td></tr>
+<tr><td>A05</td><td>Injection — инъекциялар (SQLi, XSS, команда)</td></tr>
+<tr><td>A06</td><td>Insecure Design — қауіпті архитектура</td></tr>
+<tr><td>A07</td><td>Authentication Failures — аутентификация қателері</td></tr>
+<tr><td>A08</td><td>Software or Data Integrity Failures — тұтастық ақаулары</td></tr>
+<tr><td>A09</td><td>Logging &amp; Alerting Failures — журнал мен ескертудің болмауы</td></tr>
+<tr><td>A10</td><td>Mishandling of Exceptional Conditions — қателерді дұрыс өңдемеу (жаңа)</td></tr></table>
+<h4>SQL инъекция</h4>
+<p>Код пайдаланушы енгізгенін сұранысқа тікелей жапсырса: <code>"... WHERE user='" + u + "'"</code>. Шабуылдаушы <code>' OR '1'='1' --</code> енгізеді, шарт әрқашан ақиқат болады. Түрлері: классикалық, UNION негізіндегі (басқа кестелерді шығару), blind (иә/жоқ немесе уақыт арқылы). <b>Қорғаныс:</b> параметрленген сұраныстар (prepared statements), ORM, ең аз құқықты дерекқор пайдаланушысы.</p>
+<h4>XSS (Cross-Site Scripting)</h4>
+<p>Шабуылдаушының JavaScript коды басқа пайдаланушының браузерінде орындалады — cookie ұрлау, сессияны басып алу. <b>Reflected</b> — сілтемедегі параметрден, <b>Stored</b> — дерекқорда сақталған пікірден, <b>DOM-based</b> — клиенттік JS ішінде. <b>Қорғаныс:</b> шығысты экрандау (<code>&lt;</code> → <code>&amp;lt;</code>), <code>textContent</code> қолдану, Content-Security-Policy, HttpOnly cookie.</p>
+<h4>CSRF, IDOR, SSRF</h4>
+<ul><li><b>CSRF</b> — жәбірленуші білмей, кірген сайтына сұраныс жібереді. Қорғаныс: CSRF токен, SameSite cookie.</li><li><b>IDOR</b> — <code>/invoice?id=1001</code> → <code>id=1002</code> өзгертіп, бөтен деректі көру. Қорғаныс: әр сұраныста серверде құқықты тексеру.</li><li><b>SSRF</b> — серверді ішкі ресурстарға сұраныс жіберуге мәжбүрлеу (мысалы, бұлттың метадеректер сервисі). Қорғаныс: рұқсат етілген мекенжайлар тізімі.</li></ul>
+<h4>Пентестер құралдары</h4>
+<p><b>Burp Suite</b> — браузер мен сервер арасындағы прокси: сұранысты ұстап, өзгертіп, қайта жібересің. Қосымша: OWASP ZAP, sqlmap, ffuf/gobuster (жасырын беттерді іздеу), браузердің DevTools құралы.</p>
+<div class="key">Практика: SQL инъекция және XSS зертханаларын осал режимде шеш, кейін қорғалған режимде қайтала. Келесі қадам — PortSwigger Web Security Academy (тегін).</div>`,
+q:[['SQL инъекциядан ең тиімді қорғаныс?',['Тырнақшаларды жою','Параметрленген сұраныстар (prepared statements)','Құпиясөзді ұзарту','HTTPS қосу'],1,'Параметрленген сұраныста енгізілген мән ешқашан SQL код ретінде оқылмайды.'],
+['Пікір дерекқорда сақталып, әр келушіде скрипт орындалса — бұл қандай XSS?',['Reflected','Stored','DOM-based','Blind'],1,'Stored XSS сақталып қалады және барлық келушілерге әсер етеді.'],
+['URL-дегі id=1001 санын 1002-ге өзгертіп, бөтен шотты көру қандай осалдық?',['XSS','CSRF','IDOR','DDoS'],2,'IDOR — объектіге тікелей сілтеме арқылы қол жеткізуді бақылаудың бұзылуы.']]},
+
+{n:'Аутентификация және құпиясөздер',lvl:'Орта',t:'30 мин',b:`
+<p>Аутентификация — «сен кімсің?» сұрағына жауап. Ол үш фактор түрінен тұрады: <b>білетінің</b> (құпиясөз, PIN), <b>барың</b> (телефон, аппараттық кілт), <b>өзің</b> (саусақ ізі, бет).</p>
+<h4>Құпиясөзге шабуылдар</h4>
+<ul><li><b>Brute force</b> — барлық комбинацияларды теру.</li><li><b>Сөздік шабуылы</b> — танымал құпиясөздер тізімі (мысалы, rockyou.txt).</li><li><b>Credential stuffing</b> — басқа сайттан ағып кеткен логин/құпиясөз жұптарын қолдану. Сондықтан бір құпиясөзді бірнеше жерде қолдануға болмайды.</li><li><b>Password spraying</b> — бір әлсіз құпиясөзді (мысалы, Qwerty123!) мыңдаған аккаунтқа сынау, бұғатталудан қашу үшін.</li><li><b>Офлайн бұзу</b> — ағып кеткен хэштерді hashcat-пен GPU-да секундына миллиардтаған болжаммен бұзу.</li></ul>
+<h4>Күшті құпиясөз</h4>
+<p>Ұзындық күрделіліктен маңыздырақ. 4–5 кездейсоқ сөзден тұратын фраза (<code>таулы-шай-көк-велосипед</code>) <code>P@ssw0rd!</code>-тан әлдеқайда берік. Құпиясөз менеджерін (Bitwarden, KeePassXC) қолдан — әр сайтқа бірегей құпиясөз.</p>
+<h4>Көпфакторлы аутентификация (MFA)</h4>
+<table><tr><th>Түрі</th><th>Беріктігі</th></tr>
+<tr><td>SMS код</td><td>Әлсіз — SIM ауыстыру, ұстап алу мүмкін</td></tr>
+<tr><td>TOTP қосымшасы (Google Authenticator, Aegis)</td><td>Жақсы, бірақ фишинг сайтқа енгізуге болады</td></tr>
+<tr><td>Push хабарлама</td><td>Жақсы, бірақ «MFA fatigue» шабуылы бар</td></tr>
+<tr><td>FIDO2 / Passkey / аппараттық кілт</td><td>Ең берік — фишингке төзімді, доменге байланған</td></tr></table>
+<h4>Сессия қауіпсіздігі</h4>
+<p>Кіргеннен кейін сервер сессия cookie береді. Ол ұрланса — құпиясөз керек емес. Cookie жалаушалары: <code>HttpOnly</code> (JS оқи алмайды), <code>Secure</code> (тек HTTPS), <code>SameSite</code> (CSRF-тен қорғау). JWT токендерде <code>alg: none</code> және әлсіз құпия кілт — классикалық қателер.</p>
+<div class="key">Практика: Құпиясөз зертханасында өз құпиясөздеріңе ұқсас нұсқаларды тексер. Хэш зертханасында сөздік шабуылының қалай жұмыс істейтінін көр.</div>`,
+q:[['Басқа сайттан ағып кеткен логин-құпиясөз жұптарын қолдану қалай аталады?',['Password spraying','Credential stuffing','Phishing','Brute force'],1,'Credential stuffing құпиясөзді қайталап қолданатындарға қарсы жұмыс істейді.'],
+['Қай MFA түрі фишингке ең төзімді?',['SMS код','Email код','FIDO2 / Passkey аппараттық кілт','Құпия сұрақ'],2,'FIDO2 кілті доменге байланған, жалған сайтқа жауап бермейді.'],
+['Cookie-ді JavaScript оқи алмауы үшін қай жалауша керек?',['Secure','HttpOnly','SameSite','Path'],1,'HttpOnly cookie-ді document.cookie арқылы оқуға тыйым салады, XSS зиянын азайтады.']]},
+
+{n:'Әлеуметтік инженерия және фишинг',lvl:'Бастауыш',t:'25 мин',b:`
+<p>Ең осал жері — адам. Инциденттердің басым бөлігі адам факторынан басталады: біреу сілтемені басты, құпиясөзін айтты немесе бөтен адамды есіктен кіргізді.</p>
+<h4>Шабуыл түрлері</h4>
+<ul><li><b>Фишинг</b> — жаппай жалған хаттар.</li><li><b>Spear phishing</b> — нақты адамға бейімделген хат (атын, лауазымын, жобасын біледі).</li><li><b>Whaling</b> — басшыларға бағытталған.</li><li><b>Vishing</b> — телефон арқылы («банктің қауіпсіздік қызметінен хабарласып тұрмын»).</li><li><b>Smishing</b> — SMS және мессенджер арқылы.</li><li><b>Pretexting</b> — ойдан шығарылған сценарий (жаңа IT маманы, аудитор).</li><li><b>Baiting</b> — «Жалақылар 2026» деп жазылған USB флешканы тастап кету.</li><li><b>Tailgating</b> — қызметкердің артынан есіктен кіріп кету.</li><li><b>Deepfake</b> — басшының дауысы мен бейнесін жасанды интеллектпен қолдан жасау.</li></ul>
+<h4>Психологиялық тетіктер</h4>
+<p>Шабуылдаушы ойлануға уақыт бермейді: <b>шұғылдық</b> («24 сағатта бұғатталады»), <b>билік</b> («директор тапсырды»), <b>қорқыныш</b> («шотыңыз бұзылды»), <b>ашкөздік</b> («сыйлық ұттыңыз»), <b>қызығушылық</b>, <b>көмектесуге ниет</b>.</p>
+<h4>Фишингтің белгілері</h4>
+<ol><li>Жіберуші домені ресми доменнен өзгеше (<code>qazbank-verify.top</code>, <code>micros0ft</code>).</li><li>Сілтеменің үстіне апарғанда басқа мекенжай көрінеді.</li><li>Құпиясөз, карта деректері, SMS код сұрайды — ресми ұйымдар ешқашан сұрамайды.</li><li>Күтпеген тіркеме (.zip, .html, макросы бар .docm).</li><li>Жалпы қаратпа («Құрметті клиент») және грамматикалық қателер.</li><li>Reply-To мекенжайы From мекенжайынан өзгеше.</li></ol>
+<div class="key"><b>Алтын ереже:</b> күмәндансаң, хаттағы сілтемені баспа. Сайтқа өзің бетбелгі арқылы кір немесе ұйымға ресми нөмір бойынша өзің хабарлас. Фишингті IT бөліміне хабарла.</div>`,
+q:[['Нақты адамға оның аты мен жобасын біліп жазылған фишинг хат қалай аталады?',['Vishing','Spear phishing','Baiting','Tailgating'],1,'Spear phishing — мақсатты, жекелендірілген фишинг.'],
+['Қызметкердің артынан рұқсатсыз есіктен кіріп кету?',['Tailgating','Smishing','Whaling','Pretexting'],0,'Tailgating (piggybacking) — физикалық әлеуметтік инженерия.'],
+['«Банк» SMS-те келген кодты телефон арқылы сұрайды. Не істеу керек?',['Кодты айту','Кодты айтпау, банкке ресми нөмір бойынша өзің хабарласу','Кодтың жартысын айту','Сілтемені басып тексеру'],1,'Ешбір ресми ұйым SMS кодты сұрамайды — бұл vishing.']]},
+
+{n:'Зиянды бағдарламалар',lvl:'Орта',t:'30 мин',b:`
+<p>Malware — зиян келтіруге арналған кез келген бағдарлама. Оның түрін тану қорғаныс пен инцидентке жауапты анықтайды.</p>
+<table><tr><th>Түрі</th><th>Сипаттамасы</th></tr>
+<tr><td>Вирус</td><td>Басқа файлдарға жабысып, іске қосылғанда таралады</td></tr>
+<tr><td>Құрт (worm)</td><td>Желі арқылы өздігінен таралады (WannaCry, 2017)</td></tr>
+<tr><td>Троян</td><td>Пайдалы бағдарлама болып көрінеді («тегін крякнутый ойын»)</td></tr>
+<tr><td>Ransomware</td><td>Файлдарды шифрлап, төлем талап етеді; қазір деректерді ұрлап, жариялаймын деп қорқытады</td></tr>
+<tr><td>Spyware / Keylogger</td><td>Әрекеттерді, басылған пернелерді жасырын жинайды</td></tr>
+<tr><td>RAT</td><td>Қашықтан толық басқару трояны</td></tr>
+<tr><td>Rootkit</td><td>Өзін және басқа зиянды бағдарламаларды ОЖ деңгейінде жасырады</td></tr>
+<tr><td>Botnet</td><td>Жұқтырылған құрылғылар желісі — DDoS, спам үшін</td></tr>
+<tr><td>Fileless</td><td>Дискіге жазылмай, жадта және PowerShell арқылы жұмыс істейді</td></tr>
+<tr><td>Infostealer</td><td>Браузердегі сақталған құпиясөздер мен cookie-лерді ұрлайды</td></tr></table>
+<h4>Талдау әдістері</h4>
+<p><b>Статикалық талдау</b> — іске қоспай зерттеу: хэш (VirusTotal-да тексеру), жолдар (<code>strings</code>), импорттар, Ghidra-мен дизассемблерлеу. <b>Динамикалық талдау</b> — оқшауланған sandbox-та (виртуалды машинада) іске қосып, мінез-құлқын бақылау: қандай файл жасайды, қайда қосылады. <b>IOC</b> (Indicators of Compromise) — жұқтыру белгілері: хэштер, IP, домендер, файл атаулары.</p>
+<h4>Қорғаныс</h4>
+<ul><li>Жүйе мен бағдарламаларды уақытында жаңарту</li><li><b>3-2-1 ережесі</b>: 3 көшірме, 2 түрлі тасымалдағыш, 1 көшірме басқа жерде (офлайн)</li><li>EDR / антивирус, макростарды өшіру</li><li>Ең аз құқық принципі — күнделікті жұмысты әкімші аккаунтынан жасамау</li><li>Бағдарламаларды тек ресми көздерден жүктеу</li></ul>
+<div class="key">Ескерту: зиянды бағдарламаны талдауды тек оқшауланған виртуалды машинада, желіден ажыратып жүргіз. Бастау үшін MalwareBazaar емес, оқу CTF-терімен (CyberDefenders) жаттық.</div>`,
+q:[['Желі арқылы адамның қатысуынсыз өздігінен таралатын зиянды бағдарлама?',['Троян','Құрт (worm)','Rootkit','Adware'],1,'Құрт өзін-өзі көшіріп, желідегі осал құрылғыларға таралады.'],
+['Ransomware-ден ең сенімді қорғаныс?',['Төлемді алдын ала дайындау','Офлайн сақтық көшірме (3-2-1)','Компьютерді өшірмеу','Құпиясөзді ұзарту'],1,'Оқшауланған көшірме болса, деректерді төлемсіз қалпына келтіресің.'],
+['Зиянды файлды sandbox-та іске қосып бақылау қалай аталады?',['Статикалық талдау','Динамикалық талдау','Фаззинг','OSINT'],1,'Динамикалық талдау бағдарламаның шынайы мінез-құлқын көрсетеді.']]},
+
+{n:'Этикалық хакинг және пентест әдістемесі',lvl:'Жоғары',t:'50 мин',b:`
+<p>Пентест (ену тестілеуі) — ұйымның рұқсатымен нақты шабуылдаушы сияқты әрекет етіп, осалдықтарды зиянсыз табу және есеп беру.</p>
+<h4>Бастамас бұрын — заң</h4>
+<ul><li><b>Жазбаша рұқсат</b> және <b>scope</b> (нені тексеруге болады, нені болмайды).</li><li><b>Rules of Engagement</b>: уақыт, әдістер (DoS-қа тыйым), байланыс адамы.</li><li>Рұқсатсыз сканерлеудің өзі заң бұзушылық болуы мүмкін. Жаттығу үшін тек HTB, TryHackMe, өз зертханаң.</li></ul>
+<h4>Пентест кезеңдері мен құралдары</h4>
+<table><tr><th>Кезең</th><th>Не істеледі</th><th>Құралдар</th></tr>
+<tr><td>1. Барлау (Recon)</td><td>Пассивті: домендер, қызметкерлер, технологиялар (OSINT)</td><td>whois, crt.sh, theHarvester, Shodan</td></tr>
+<tr><td>2. Сканерлеу</td><td>Ашық порттар, сервистер, нұсқалар</td><td>nmap, masscan</td></tr>
+<tr><td>3. Санау (Enumeration)</td><td>Каталогтар, пайдаланушылар, бөлісулер</td><td>gobuster, ffuf, enum4linux</td></tr>
+<tr><td>4. Осалдықты талдау</td><td>Нұсқаларды CVE базасымен салыстыру</td><td>searchsploit, Nessus, Nuclei</td></tr>
+<tr><td>5. Эксплуатация</td><td>Бақыланатын түрде кіру</td><td>Metasploit, Burp Suite, sqlmap</td></tr>
+<tr><td>6. Пост-эксплуатация</td><td>Құқықты көтеру, ішкі желіге жылжу</td><td>linpeas, winpeas, BloodHound</td></tr>
+<tr><td>7. Есеп</td><td>Табылғандар, CVSS бағасы, түзету жолы</td><td>Скриншоттар, дәлелдер</td></tr></table>
+<h4>nmap — негізгі командалар</h4>
+<p><code>nmap -sV 10.10.10.5</code> — сервис нұсқалары; <code>-p-</code> — барлық 65535 порт; <code>-sC</code> — стандартты скрипттер; <code>-O</code> — ОЖ анықтау. Терминалдағы симуляцияда нәтижені талда: қай сервис ескірген, қайсысы интернетке ашық болмауы керек?</p>
+<h4>CVE және CVSS</h4>
+<p><b>CVE</b> — белгілі осалдықтың бірегей нөмірі (мысалы, CVE-2021-44228 — Log4Shell). <b>CVSS</b> — 0-ден 10-ға дейінгі ауырлық бағасы: 9.0+ — критикалық.</p>
+<h4>Bug bounty</h4>
+<p>Компаниялар HackerOne, Bugcrowd, Intigriti платформаларында осалдық тапқаны үшін ақы төлейді. Ережесі: тек көрсетілген scope, деректерге зиян келтірмеу, жария етпей тек компанияға хабарлау (responsible disclosure).</p>
+<div class="key">Ойлау тәсілі: «Бұл функция не істеуі керек? Ал оны басқаша пайдалансам не болады?» Жақсы пентестер — құралдарды емес, жүйенің логикасын түсінетін адам.</div>`,
+q:[['Пентестті бастамас бұрын ең бірінші не керек?',['Metasploit орнату','Тапсырыс берушінің жазбаша рұқсаты және scope','VPN қосу','Барлық порттарды сканерлеу'],1,'Рұқсатсыз тестілеу — заңсыз, тіпті ниет жақсы болса да.'],
+['Ашық порттар мен сервис нұсқаларын анықтайтын құрал?',['Wireshark','nmap','hashcat','Ghidra'],1,'nmap -sV порттар мен сервистердің нұсқаларын көрсетеді.'],
+['CVSS бағасы 9.8 болса, осалдық...',['Төмен','Орташа','Жоғары','Критикалық'],3,'9.0–10.0 — критикалық деңгей.']]},
+
+{n:'Қорғаныс: Blue team және SOC',lvl:'Жоғары',t:'45 мин',b:`
+<p>Red team шабуылдайды, <b>Blue team</b> қорғайды және анықтайды. Еңбек нарығында blue team мамандарына сұраныс жоғары — SOC аналитигі мансапты бастаудың ең кең жолы.</p>
+<h4>Қорғаныс құралдары</h4>
+<table><tr><th>Құрал</th><th>Міндеті</th><th>Мысалдар</th></tr>
+<tr><td>Firewall</td><td>Трафикті ережелер бойынша сүзу</td><td>iptables, pfSense, NGFW</td></tr>
+<tr><td>IDS / IPS</td><td>Шабуылды анықтау / бұғаттау</td><td>Suricata, Snort, Zeek</td></tr>
+<tr><td>SIEM</td><td>Барлық логтарды жинап, корреляциялап, ескерту беру</td><td>Splunk, Wazuh, Elastic</td></tr>
+<tr><td>EDR / XDR</td><td>Құрылғыдағы мінез-құлықты бақылау</td><td>Microsoft Defender, CrowdStrike</td></tr>
+<tr><td>WAF</td><td>Веб-шабуылдарды сүзу</td><td>ModSecurity, Cloudflare</td></tr></table>
+<h4>SOC құрылымы</h4>
+<p><b>Tier 1</b> — ескертулерді іріктейді, жалған дабылды ажыратады. <b>Tier 2</b> — инцидентті тереңірек зерттейді. <b>Tier 3</b> — threat hunting, күрделі талдау. Сонымен қатар инцидентке жауап (IR) және форензика тобы.</p>
+<h4>Инцидентке жауап беру (NIST SP 800-61)</h4>
+<ol><li><b>Дайындық</b> — жоспар, құралдар, команда</li><li><b>Анықтау және талдау</b> — не болды, қашан, ауқымы қандай</li><li><b>Оқшаулау, жою, қалпына келтіру</b> — жұқтырылған хостты желіден ажырату, зиянды бағдарламаны жою, көшірмеден қалпына келтіру</li><li><b>Инциденттен кейінгі әрекет</b> — сабақтар, ережелерді жақсарту</li></ol>
+<h4>MITRE ATT&amp;CK</h4>
+<p>Шабуылдаушылардың нақты тактикалары мен техникаларының жаһандық базасы (мысалы, T1110 — Brute Force, T1566 — Phishing). Анықтау ережелерін жазғанда және есептерде ортақ тіл ретінде қолданылады.</p>
+<h4>Hardening және Zero Trust</h4>
+<ul><li>Қажетсіз сервистер мен порттарды өшіру, стандартты құпиясөздерді ауыстыру</li><li>Патч менеджмент — жаңартуларды жүйелі орнату</li><li>Желіні сегменттеу — бухгалтерия мен серверлер бөлек</li><li><b>Zero Trust</b>: «ешкімге сенбе, әрқашан тексер» — желі ішінде тұрсаң да әр сұраныс тексеріледі</li></ul>
+<div class="key">Практика: Лог талдау зертханасында brute force шабуылын тауып, шабуылдаушының сәтті кіргенін анықта. Кейін Wazuh-ты виртуалды машинаға тегін орнатып көр.</div>`,
+q:[['Түрлі көздерден логтарды жинап, корреляциялап, ескерту беретін жүйе?',['Firewall','SIEM','VPN','DNS'],1,'SIEM — SOC-тың орталық құралы.'],
+['NIST бойынша инцидентке жауаптың алғашқы кезеңі?',['Оқшаулау','Дайындық','Жою','Есеп'],1,'Дайындық: жоспар мен құралдар инцидентке дейін болуы керек.'],
+['«Ешкімге сенбе, әрқашан тексер» принципі?',['Defense in depth','Zero Trust','Least privilege','Security by obscurity'],1,'Zero Trust желі ішіндегі сұраныстарды да әрдайым тексереді.']]},
+
+{n:'Бұлт, мобильді, IoT және AI қауіпсіздігі',lvl:'Жоғары',t:'35 мин',b:`
+<h4>Бұлт (AWS, Azure, Google Cloud)</h4>
+<p><b>Ортақ жауапкершілік моделі:</b> провайдер бұлттың өзін (дата-орталық, аппаратура) қорғайды, ал сен бұлттағы нәрсені (деректер, баптаулар, қол жеткізу) қорғайсың. Бұлттағы ағып кетулердің көбі — қате баптаудан: жария ашық қалған сақтау қоймасы (S3 bucket), кодқа жазылып GitHub-қа жүктелген кілттер, тым кең IAM құқықтары. Қорғаныс: MFA, ең аз құқық, құпиялар менеджері, CSPM құралдары.</p>
+<h4>Мобильді құрылғылар</h4>
+<ul><li>Қосымшаны тек ресми дүкеннен орнату; рұқсаттарды тексеру (фонарьға контактілер не үшін керек?)</li><li>Root/jailbreak қорғаныс механизмдерін әлсіретеді</li><li>Тегін ашық Wi-Fi-да MITM қаупі — VPN қолдан</li><li>Мобильді пентест: OWASP MASVS, MobSF, Frida құралдары</li></ul>
+<h4>IoT</h4>
+<p>Камералар, роутерлер, смарт құрылғылар жиі стандартты құпиясөзбен (admin/admin) және жаңартусыз жұмыс істейді. Mirai ботнеті 2016 жылы осындай құрылғылармен ірі DDoS жасады. Қорғаныс: құпиясөзді ауыстыру, микробағдарламаны жаңарту, IoT-ты бөлек желіге шығару.</p>
+<h4>Жасанды интеллект қауіпсіздігі</h4>
+<ul><li><b>Prompt injection</b> — модельге жасырын нұсқаулар енгізу (веб-беттегі немесе құжаттағы мәтін арқылы). OWASP-тың LLM қосымшаларына арналған жеке Top 10 тізімі бар.</li><li><b>Deepfake</b> алаяқтық — басшының дауысымен ақша аударуды сұрау. Қорғаныс: екінші арна арқылы растау.</li><li>Құпия деректерді ашық AI сервистеріне жүктемеу.</li></ul>
+<div class="key">Негізгі ой: технология ауысады, бірақ қателер бірдей — қате баптау, артық құқық, жаңартудың болмауы және адамға шамадан тыс сену.</div>`,
+q:[['Ортақ жауапкершілік моделінде бұлттағы деректер мен баптаулар үшін кім жауапты?',['Тек провайдер','Клиент (сен)','Ешкім','Мемлекет'],1,'Провайдер инфрақұрылымды, клиент өз деректері мен баптауларын қорғайды.'],
+['Mirai ботнеті нені пайдаланды?',['Нөлдік күн осалдығын','IoT құрылғыларының стандартты құпиясөздерін','Фишинг хаттарды','Бұлт кілттерін'],1,'Mirai admin/admin сияқты стандартты логиндермен құрылғыларды басып алды.'],
+['LLM-ге құжат ішіне жасырылған нұсқаулар арқылы шабуыл?',['SQL инъекция','Prompt injection','XSS','Credential stuffing'],1,'Prompt injection — AI қосымшаларының негізгі қаупі.']]},
+
+{n:'Мансап жоспары және келесі қадамдар',lvl:'Барлығы',t:'20 мин',b:`
+<p>Киберқауіпсіздікте тәжірибе дипломнан маңыздырақ. Жұмыс берушілер нақты дағдыны көргісі келеді: CTF нәтижелері, GitHub, блог, TryHackMe/HTB рейтингі.</p>
+<h4>Ұсынылатын жол</h4>
+<ol><li><b>0–3 ай:</b> желілер, Linux, Python негіздері. TryHackMe «Pre Security» және «Cyber Security 101» жолдары, OverTheWire Bandit.</li><li><b>3–6 ай:</b> веб қауіпсіздігі (PortSwigger Academy), криптография негіздері, алғашқы CTF жарыстары (picoCTF).</li><li><b>6–12 ай:</b> бағыт таңда — Red team (HTB, eJPT → OSCP) немесе Blue team (CyberDefenders, BTL1, Security+). Өз зертханаңды жина: VirtualBox + Kali + осал машиналар.</li><li><b>12+ ай:</b> стажировка, bug bounty, конференциялар (Қазақстанда — KazHackStan), портфолио.</li></ol>
+<h4>Python неге маңызды</h4>
+<p>Автоматтандыру: порт сканері, лог талдағыш, веб сұраныстар (<code>requests</code>), пакеттер (<code>scapy</code>). Bash пен PowerShell де қажет.</p>
+<h4>Күнделікті әдет</h4>
+<ul><li>Күніне 1 сағат практика &gt; аптасына бір рет 7 сағат</li><li>Әр шешкен машинаға қысқа writeup жаз — бұл портфолио</li><li>Жаңалықтарды бақыла: The Hacker News, BleepingComputer, CVE хабарламалары</li><li>Қауымдастыққа қосыл: Discord, Telegram топтары, жергілікті CTF командалары</li></ul>
+<div class="key">Төменгі «Мансап» бөлімінде рөлдер, сертификаттар және тегін платформалар тізімі бар.</div>`,
+q:[['Бастаушыға Linux жаттығуы үшін ең қолайлы тегін ойын?',['OverTheWire Bandit','OSCP емтиханы','Splunk Enterprise','Ghidra'],0,'Bandit — терминалды деңгейлер арқылы үйрететін классикалық тегін ойын.'],
+['Портфолио үшін ең пайдалы нәрсе?',['Тек диплом','Шешілген машиналар мен CTF-тер бойынша writeup-тар','Көп құралдарды орнату','Хакерлік фильмдер көру'],1,'Writeup-тар нақты ойлау тәсіліңді көрсетеді.'],
+['Киберқауіпсіздікте автоматтандыру үшін ең жиі қолданылатын тіл?',['Python','COBOL','Pascal','Fortran'],0,'Python құралдар жазу мен автоматтандырудың негізгі тілі.']]}
+];
+
+const EXTRA=[
+['Zero-day осалдығы дегеніміз?',['Нөлдік деңгейдегі қауіп','Әзірлеушіге әлі белгісіз немесе патчы жоқ осалдық','Бір күнде түзетілген қате','Жаңа антивирус'],1,'Zero-day — түзетуі жоқ осалдық, сондықтан өте қауіпті.'],
+['Honeypot не үшін керек?',['Трафикті жылдамдату','Шабуылдаушыны алдап, әрекеттерін зерттеу','Құпиясөз сақтау','Сайтты кэштеу'],1,'Honeypot — әдейі қойылған тұзақ жүйе.'],
+['MITM шабуылынан қорғайтын негізгі тәсіл?',['TLS/HTTPS және сертификатты тексеру','Ұзын логин','Браузерді жаңарту ғана','Cookie өшіру'],0,'TLS трафикті шифрлап, серверді растайды.'],
+['Least privilege (ең аз құқық) принципі?',['Барлығына әкімші құқығы','Әр пайдаланушыға тек жұмысына қажетті құқық','Құпиясөзсіз кіру','Логтарды өшіру'],1,'Аккаунт бұзылса, зиян шектеулі болады.'],
+['3-2-1 сақтық көшірме ережесі?',['3 сервер, 2 админ, 1 пароль','3 көшірме, 2 түрлі тасымалдағыш, 1 басқа жерде','3 күнде 2 рет 1 көшірме','3 файл, 2 қалта, 1 диск'],1,'Бір оқиға барлық көшірмені жоймауы үшін.'],
+['Burp Suite не үшін қолданылады?',['Желі пакеттерін физикалық ұстау','Веб сұраныстарды ұстап, өзгертетін прокси','Құпиясөз хэштерін бұзу','Антивирус'],1,'Burp — веб пентестердің негізгі құралы.'],
+['Wireshark не істейді?',['Порттарды бұғаттайды','Желі пакеттерін ұстап, талдайды','Құпиясөз жасайды','Сайт жасайды'],1,'Wireshark — пакеттік анализатор.'],
+['Bug bounty бағдарламасы дегеніміз?',['Заңсыз хакинг сайысы','Компания рұқсатымен осалдық тауып, сыйақы алу','Вирус сату','Антивирус байқауы'],1,'Bug bounty — заңды және ақылы этикалық хакинг.'],
+['DDoS шабуылы CIA үштігінің қайсысына әсер етеді?',['Құпиялылық','Тұтастық','Қолжетімділік','Ешқайсысы'],2,'DDoS қызметті қолжетімсіз етеді.'],
+['Privilege escalation дегеніміз?',['Құпиясөзді ұмыту','Қарапайым пайдаланушыдан жоғары құқық (root/admin) алу','Сайтты жылдамдату','Файлды көшіру'],1,'Пост-эксплуатацияның негізгі қадамы.']
+];
+
+const STAGES=[
+{w:'1–3 апта',t:'IT іргетасы',d:'Желілер, Linux терминалы, қауіпсіздік негіздері.',m:[0,1,2],x:['Терминалдағы 6 миссия','OverTheWire Bandit 0–10']},
+{w:'4–5 апта',t:'Криптография және кіру',d:'Шифрлау, хэш, құпиясөздер, MFA.',m:[3,5],x:['Шифрлар, Құпиясөз, Хэш зертханалары','CTF: Crypto санаты']},
+{w:'6–8 апта',t:'Веб хакинг',d:'OWASP Top 10, SQLi, XSS, Burp Suite.',m:[4],x:['SQLi және XSS зертханалары','PortSwigger Academy: SQLi, XSS']},
+{w:'9–10 апта',t:'Адам факторы және malware',d:'Фишинг, әлеуметтік инженерия, зиянды БҚ.',m:[6,7],x:['Фишинг зертханасы','Өз отбасыңа фишинг белгілерін түсіндір']},
+{w:'11–13 апта',t:'Red team: пентест',d:'Әдістеме, nmap, эксплуатация, есеп.',m:[8],x:['Барлық CTF','TryHackMe: Jr Penetration Tester']},
+{w:'14–16 апта',t:'Blue team және мансап',d:'SOC, SIEM, инцидентке жауап, бұлт, AI.',m:[9,10,11],x:['Лог талдау зертханасы','Қорытынды емтихан және сертификат']}
+];
+
+const GLOSS=[
+['APT','Advanced Persistent Threat — ұзақ уақыт жасырын әрекет ететін, жиі мемлекет қолдайтын шабуылдаушы топ.'],['Backdoor','Жүйеге кейін қайта кіру үшін қалдырылған жасырын жол.'],['Botnet','Бір орталықтан басқарылатын жұқтырылған құрылғылар желісі.'],['Brute force','Барлық мүмкін комбинацияларды теріп, құпиясөзді табу.'],['Bug bounty','Осалдық тапқаны үшін компания төлейтін сыйақы бағдарламасы.'],['C2 (Command and Control)','Шабуылдаушының жұқтырылған құрылғыларды басқаратын сервері.'],['CTF','Capture The Flag — жасырын флагтарды табу бойынша киберқауіпсіздік жарысы.'],['CVE','Жария белгілі осалдықтың бірегей идентификаторы.'],['CVSS','Осалдықтың ауырлығын 0–10 шкаласымен бағалау жүйесі.'],['CSRF','Пайдаланушының атынан оның білмеуімен сұраныс жіберу шабуылы.'],['DDoS','Мыңдаған құрылғыдан трафик жіберіп, қызметті істен шығару.'],['DMZ','Интернетке ашық серверлер орналасатын, ішкі желіден бөлінген аймақ.'],['EDR','Endpoint Detection and Response — құрылғылардағы күдікті әрекетті бақылау және жауап беру.'],['Encryption (шифрлау)','Деректерді кілтсіз оқылмайтын түрге айналдыру.'],['Exploit','Осалдықты пайдаланатын код немесе әдіс.'],['Firewall','Трафикті ережелер бойынша өткізетін не бұғаттайтын желілік экран.'],['Hash (хэш)','Деректен алынатын бір бағытты тұрақты ұзындықтағы «саусақ ізі».'],['Honeypot','Шабуылдаушыларды тартып, зерттеуге арналған тұзақ жүйе.'],['IDOR','Объектіге тікелей сілтеме арқылы бөтен деректерге қол жеткізу осалдығы.'],['IDS / IPS','Шабуылды анықтау / алдын алу жүйесі.'],['IOC','Indicators of Compromise — жұқтыру белгілері: хэш, IP, домен.'],['Keylogger','Басылған пернелерді жасырын жазатын бағдарлама.'],['Lateral movement','Бір бұзылған жүйеден желідегі басқа жүйелерге жылжу.'],['MFA','Көпфакторлы аутентификация — бірнеше дәлелмен кіру.'],['MITM','Man-in-the-Middle — екі тарап арасындағы байланысты ұстап алу.'],['MITRE ATT&CK','Шабуылдаушы тактикалары мен техникаларының жаһандық базасы.'],['OSINT','Ашық көздерден (сайт, әлеуметтік желі) ақпарат жинау.'],['Payload','Эксплойт сәтті болғанда орындалатын пайдалы жүктеме.'],['Pentest','Рұқсатпен жүргізілетін ену тестілеуі.'],['Phishing','Жалған хат не сайт арқылы деректерді алдап алу.'],['Privilege escalation','Жоғары құқықтарға (root, admin) көтерілу.'],['Ransomware','Файлдарды шифрлап, төлем талап ететін зиянды бағдарлама.'],['Red / Blue / Purple team','Шабуылдаушы / қорғаушы / екеуі бірлесіп жұмыс істейтін топ.'],['Reverse shell','Нысан машинадан шабуылдаушыға кері ашылатын командалық қабық.'],['Rootkit','Өзін ОЖ деңгейінде жасыратын зиянды бағдарлама.'],['Salt (тұз)','Хэштеу алдында құпиясөзге қосылатын кездейсоқ мән.'],['Sandbox','Күдікті бағдарламаны қауіпсіз іске қосатын оқшауланған орта.'],['SIEM','Логтарды жинап, талдап, ескерту беретін жүйе.'],['SOC','Security Operations Center — қауіпсіздікті тәулік бойы бақылау орталығы.'],['SQL injection','Сұранысқа SQL код енгізіп, дерекқорды басқару.'],['SSRF','Серверді ішкі ресурстарға сұраныс жіберуге мәжбүрлеу.'],['Threat intelligence','Қауіптер мен шабуылдаушылар туралы талданған барлау ақпараты.'],['Trojan','Пайдалы бағдарлама болып көрінетін зиянды бағдарлама.'],['VPN','Трафикті шифрланған туннель арқылы өткізу.'],['XSS','Басқа пайдаланушының браузерінде скрипт орындату.'],['Zero-day','Түзетуі (патчы) әлі жоқ осалдық.'],['Zero Trust','Ешкімге әдепкі бойынша сенбейтін, әр сұранысты тексеретін модель.']
+];
+
+const CERTS=[['CompTIA Security+','Бастауыш · теория',30,'Жұмыс берушілер кеңінен таниды, негіздерді бекітеді'],['eJPT (INE)','Бастауыш · практика',38,'Алғашқы практикалық пентест сертификаты'],['BTL1 / CySA+','Орта · Blue team',55,'SOC аналитигіне арналған'],['CEH (EC-Council)','Орта · теория',50,'HR сүзгілерінде жиі сұралады'],['OSCP (OffSec)','Жоғары · 24 сағаттық практика',85,'Пентестерлердің «алтын стандарты»'],['OSEP / OSWE','Сарапшы',100,'Озық пентест пен веб-эксплуатация']];
+const ROLES=[['SOC аналитигі','Ескертулерді бақылап, инциденттерді алғашқы талдау. Мансапты бастаудың ең кең жолы.'],['Пентестер','Рұқсатпен жүйелерді бұзып, есеп жазу. Веб, желі, Active Directory.'],['Security Engineer','Қорғаныс жүйелерін құру: firewall, SIEM, бұлт қауіпсіздігі.'],['AppSec маманы','Қауіпсіз кодты қамтамасыз ету, code review, DevSecOps.'],['DFIR маманы','Цифрлық форензика және инцидентке жауап: не болды, қалай болды.'],['GRC маманы','Саясаттар, тәуекелдер, стандарттар (ISO 27001) және аудит.']];
+const RES=[['TryHackMe','https://tryhackme.com','Бастаушыларға арналған қадамдық бөлмелер — ең жақсы бастау'],['OverTheWire Bandit','https://overthewire.org/wargames/bandit/','Linux-ты ойын арқылы үйрену, тегін'],['PortSwigger Web Security Academy','https://portswigger.net/web-security','Веб хакингтің ең мықты тегін курсы'],['picoCTF','https://picoctf.org','Студенттерге арналған тегін CTF жаттығулары'],['Hack The Box','https://www.hackthebox.com','Нақты осал машиналар, орта және жоғары деңгей'],['CyberDefenders','https://cyberdefenders.org','Blue team: лог, форензика, SOC тапсырмалары'],['OWASP Top 10','https://owasp.org/Top10/','Веб тәуекелдерінің ресми тізімі'],['MITRE ATT&CK','https://attack.mitre.org','Шабуыл техникаларының базасы'],['CTFtime','https://ctftime.org','Әлемдік CTF жарыстарының күнтізбесі']];
+
+/* ===================== HELPERS ===================== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function sha256(s){s=unescape(encodeURIComponent(s));const K=[],H=[];let p=2,c=0;const pr=n=>{for(let f=2;f*f<=n;f++)if(n%f==0)return false;return true};while(c<64){if(pr(p)){if(c<8)H[c]=(Math.pow(p,.5)*4294967296)|0;K[c]=(Math.pow(p,1/3)*4294967296)|0;c++}p++}const w=[],bl=s.length*8;s+='\x80';while(s.length%64-56)s+='\x00';for(let i=0;i<s.length;i++)w[i>>2]|=s.charCodeAt(i)<<((3-i)%4)*8;w[w.length]=(bl/4294967296)|0;w[w.length]=bl;const r=(v,n)=>(v>>>n)|(v<<(32-n));let h=H.slice(0);for(let j=0;j<w.length;){const W=w.slice(j,j+=16),o=h.slice(0);for(let i=0;i<64;i++){const w15=W[i-15],w2=W[i-2],a=h[0],e=h[4];const t1=h[7]+(r(e,6)^r(e,11)^r(e,25))+((e&h[5])^(~e&h[6]))+K[i]+(W[i]=(i<16)?W[i]:(W[i-16]+(r(w15,7)^r(w15,18)^(w15>>>3))+W[i-7]+(r(w2,17)^r(w2,19)^(w2>>>10)))|0);const t2=(r(a,2)^r(a,13)^r(a,22))+((a&h[1])^(a&h[2])^(h[1]&h[2]));h=[(t1+t2)|0].concat(h);h[4]=(h[4]+t1)|0;h.length=8}for(let i=0;i<8;i++)h[i]=(h[i]+o[i])|0}return h.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('')}
+const enc=s=>new TextEncoder().encode(s),dec=b=>new TextDecoder().decode(new Uint8Array(b));
+const b64e=s=>btoa(String.fromCharCode(...enc(s))),b64d=s=>dec([...atob(s.replace(/\s/g,''))].map(c=>c.charCodeAt(0)));
+const hexe=s=>[...enc(s)].map(x=>x.toString(16).padStart(2,'0')).join(' '),hexd=s=>dec((s.replace(/[^0-9a-f]/gi,'').match(/../g)||[]).map(x=>parseInt(x,16)));
+const bine=s=>[...enc(s)].map(x=>x.toString(2).padStart(8,'0')).join(' '),bind=s=>dec((s.replace(/[^01]/g,'').match(/.{8}/g)||[]).map(x=>parseInt(x,2)));
+const caesar=(s,k)=>s.replace(/[a-z]/gi,ch=>{const b=ch<='Z'?65:97;return String.fromCharCode((ch.charCodeAt(0)-b+((k%26)+26))%26+b)});
+const xorHex=(s,k)=>[...enc(s)].map(x=>(x^k).toString(16).padStart(2,'0')).join(' ');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+const IC={shield:'<path d="M12 3 4 6v6c0 5 3.4 8.4 8 9.6 4.6-1.2 8-4.6 8-9.6V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',net:'<circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M7 7.2 10.6 16M17 7.2 13.4 16M7.2 6h9.6"/>',term:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7 9 3 3-3 3M12.5 15H17"/>',key:'<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/>',lock:'<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2.5"/>',hook:'<path d="M14 4v10a5 5 0 0 1-10 0v-2l3 2"/><circle cx="14" cy="3" r="1.2"/><path d="M17 8h4M19 6v4"/>',bug:'<rect x="7" y="8" width="10" height="12" rx="5"/><path d="M12 8v12M9 5l1.5 2M15 5l-1.5 2M3 13h4M17 13h4M4 8l3 2M20 8l-3 2M4 19l3-2M20 19l-3-2"/>',target:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/>',eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',cloud:'<path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7Z"/>',rocket:'<path d="M5 19c1-3 2-4 4-5l1 1c-1 2-2 3-5 4Z"/><path d="M9 14c0-6 5-10 11-11-1 6-5 11-11 11Z"/><circle cx="15" cy="9" r="1.5"/>',db:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',code:'<path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',doc:'<path d="M6 3h9l4 4v14H6Z"/><path d="M9 11h7M9 15h7M9 7h3"/>',hash:'<path d="M5 9h15M4 15h15M10 3 8 21M16 3l-2 18"/>',folder:'<path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2h8.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5Z"/>',search:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/>',cpu:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>'};
+const ico=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>';
+const MI=['shield','net','term','key','globe','lock','hook','bug','target','eye','cloud','rocket'];
+const LI={pass:'lock',crypto:'key',sqli:'db',xss:'code',phish:'mail',log:'doc',hash:'hash',term:'term'};
+/* ===================== STATE ===================== */
+const KEY='kyberqalqan-v1';
+let S={xp:0,got:{},mods:{},labs:{},ctf:{},mis:{},best:0,cert:null,srs:{},wr:{}};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function award(key,xp){if(S.got[key])return false;S.got[key]=1;S.xp+=xp;save();renderXP();toast('+'+xp+' XP');return true}
+const LV=[[0,'Жаңадан бастаушы'],[150,'Үйренуші'],[400,'Аналитик'],[750,'Пентестер'],[1100,'Кибер-сарапшы'],[1500,'Кибер-шебер']];
+function renderXP(){const x=S.xp;let i=0;while(i<LV.length-1&&x>=LV[i+1][0])i++;const cur=LV[i],nx=LV[i+1];$('xpChip').textContent=x+' XP';$('lvlName').textContent=cur[1];$('lvlNext').textContent=nx?'Келесі деңгей «'+nx[1]+'»: тағы '+(nx[0]-x)+' XP':'Ең жоғары деңгей! Жалпы '+x+' XP';{const mc=typeof CARDS!=='undefined'?CARDS.filter(c=>S.srs[c.id]===3).length/CARDS.length:0;const pc=Math.round((Object.keys(S.mods).length/12+Object.keys(S.labs).length/8+Object.keys(S.ctf).length/CTF.length+mc)/4*100);$('lvlBar').style.width=pc+'%';$('lvlPct').textContent=pc+'%'}$('stM').textContent=Object.keys(S.mods).length+'/12';$('stL').textContent=Object.keys(S.labs).length+'/8';$('stC').textContent=Object.keys(S.ctf).length+'/'+CTF.length;renderSteps()}
+let tt;function toast(t){let el=$('toast');if(!el){el=document.createElement('div');el.id='toast';el.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#000d05;color:#00ff66;border:1px solid #00cc52;font-weight:800;padding:10px 20px;border-radius:99px;z-index:50;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.25)';document.body.appendChild(el)}el.textContent=t;el.style.display='block';clearTimeout(tt);tt=setTimeout(()=>el.style.display='none',1600)}
+function labDone(id){if(!S.labs[id]){S.labs[id]=1;award('lab-'+id,id==='term'?0:40);save();renderXP()}const t=$('ls-'+id);if(t){t.textContent='Аяқталды ✓';t.style.background='var(--g)';t.style.color='var(--gi)'}}
+
+/* ===================== ROADMAP ===================== */
+function renderSteps(){let curSet=false;$('steps').innerHTML=STAGES.map((s,i)=>{const d=s.m.filter(k=>S.mods[k]).length,pc=Math.round(d/s.m.length*100);let cls=pc===100?'fin':'';if(!curSet&&pc<100){cls='cur';curSet=true}return `<div class="step ${cls}"><div class="n">${i+1}-кезең · ${s.w}${pc===100?' · аяқталды':''}</div><h3>${s.t}</h3><p>${s.d}</p><ul>${s.m.map(k=>`<li><a href="#mod-${k}">${k+1}. ${M[k].n}</a></li>`).join('')}${s.x.map(x=>`<li>${x}</li>`).join('')}</ul><div class="pbar"><i style="width:${pc}%"></i></div></div>`}).join('')}
+
+/* ===================== THEORY ===================== */
+function renderMods(){$('mods').innerHTML=M.map((m,i)=>`<details class="mod${S.mods[i]?' done':''}" id="mod-${i}"><summary><span class="num">${ico(MI[i])}</span><div><h3>${m.n}</h3><p>${i+1}-модуль · ${m.lvl} · ${m.t} · ${m.q.length} сұрақ${S.mods[i]?' · аяқталды':''}</p></div><span class="tag">+50 XP</span></summary><div class="mbody"><div class="easy"><b>&gt; Оңай тілмен</b><p>${m.z}</p></div>${m.b}<div class="quiz"><h4 style="margin-top:0">Өзіңді тексер</h4>${m.q.map((q,j)=>`<div class="qq" data-m="${i}" data-q="${j}"><p>${j+1}. ${q[0]}</p><div class="opts">${q[1].map((o,k)=>`<button type="button" data-k="${k}">${o}</button>`).join('')}</div><div class="expl"></div></div>`).join('')}<button type="button" class="pri" data-train="m${i}" style="margin-top:10px">Осы модульді жаттау режимінде қайтала</button></div></div></details>`).join('')}
+const modAns={};
+$('mods').addEventListener('click',e=>{const tb=e.target.closest('[data-train]');if(tb){startDeck(tb.dataset.train);$('train').scrollIntoView();return}const b=e.target.closest('.opts button');if(!b)return;const qq=b.closest('.qq'),mi=+qq.dataset.m,qi=+qq.dataset.q,q=M[mi].q[qi],k=+b.dataset.k;if(qq.dataset.done)return;
+  if(k===q[2]){b.classList.add('ra');qq.dataset.done=1;qq.querySelector('.expl').innerHTML='<b class="ok">Дұрыс.</b> '+q[3];(modAns[mi]=modAns[mi]||{})[qi]=1;
+    if(Object.keys(modAns[mi]).length===M[mi].q.length&&!S.mods[mi]){S.mods[mi]=1;award('mod-'+mi,50);save();const d=$('mod-'+mi);d.classList.add('done');d.querySelector('summary p').textContent=(mi+1)+'-модуль · '+M[mi].lvl+' · '+M[mi].t+' · аяқталды';renderXP()}}
+  else{b.classList.add('wa');qq.querySelector('.expl').innerHTML='<b class="bad">Қате.</b> Тағы ойлан. Кеңес: модульдің басындағы «Оңай тілмен» бөлігін қайта оқы. Бұл сұрақ «Қателерім» жаттау бөліміне қосылды.';const cid=`m:${mi}:${qi}`;S.wr[cid]=1;if(S.srs[cid]===undefined)S.srs[cid]=0;save();renderDecks();renderTrain()}});
+addEventListener('hashchange',()=>{const m=location.hash.match(/^#mod-(\d+)$/);if(m){const d=$('mod-'+m[1]);if(d)d.open=true}});
+
+/* ===================== TERMINAL ===================== */
+const ATK='185.220.101.47';
+const LOG=(()=>{const L=[];let t=3*3600+12*60;const ts=()=>{const h=String(Math.floor(t/3600)).padStart(2,'0'),m=String(Math.floor(t%3600/60)).padStart(2,'0'),s=String(t%60).padStart(2,'0');return `Dec 18 ${h}:${m}:${s}`};let pid=4100;
+  const add=(msg)=>{L.push(`${ts()} web01 sshd[${pid++}]: ${msg}`)};
+  t=1*3600+47*60+5;add('Accepted publickey for student from 192.168.1.10 port 51022 ssh2');t+=400;add('Failed password for test from 45.83.12.9 port 40112 ssh2');t+=3;add('Failed password for test from 45.83.12.9 port 40114 ssh2');
+  t=3*3600+12*60;const users=['root','root','admin','root','admin','oracle','root','admin','backup','root','admin','backup','root','postgres','backup','admin','root','backup','backup'];
+  users.forEach((u,i)=>{t+=2+(i%3);add(`Failed password for ${u} from ${ATK} port ${50112+i*37} ssh2`)});
+  t+=4;add(`Accepted password for backup from ${ATK} port 51007 ssh2`);t+=1;add('pam_unix(sshd:session): session opened for user backup');t+=95;add('Received disconnect from '+ATK+' port 51007: disconnected by user');
+  t=9*3600+2*60+11;add('Accepted publickey for student from 192.168.1.10 port 52210 ssh2');return L})();
+const ATKFAIL=LOG.filter(l=>l.includes('Failed')&&l.includes(ATK)).length;
+const FS={home:{student:{'readme.txt':'QyranShield зертханасына қош келдің!\nБұл серверде бірнеше жасырын нәрсе бар.\nКеңес: кейбір файлдар мен қалталар нүктеден басталады.\n`missions` командасын орында.','notes.txt':'TODO:\n- 10.10.10.5 серверін сканерле (nmap)\n- auth.log-та түнгі белсенділікті тексер\n- веб-сервердің robots.txt файлын қара',
+  '.secret':{'flag.txt':'KZCTF{hidden_files_found}\nЖарайсың! Жасырын файлдар ls -a арқылы көрінеді.'},'.bash_history':'ls\ncd /var/www/html\ncat robots.txt\nsudo su\n',tools:{'scan.sh':'#!/bin/bash\n# қарапайым сканер\nnmap -sV -p- $1'}}},
+  etc:{passwd:'root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\nwww-data:x:33:33:www-data:/var/www:/usr/sbin/nologin\nbackup:x:34:34:backup:/var/backups:/bin/bash\nstudent:x:1000:1000:Student:/home/student:/bin/bash',shadow:'\u0000',hosts:'127.0.0.1 localhost\n10.10.10.5 target.lab'},
+  var:{log:{'auth.log':LOG.join('\n')},www:{html:{'index.html':'<html>\n<head><title>QazShop</title></head>\n<body>\n<h1>QazShop — жақында ашылады</h1>\n<!-- TODO: әкімші панелін robots.txt-тен алып тастау -->\n</body>\n</html>','robots.txt':'User-agent: *\nDisallow: /admin-panel-2026/','admin-panel-2026':{'flag.txt':'KZCTF{robots_reveal_paths}'}}}},tmp:{}};
+const HOME=['home','student'];
+const T={cwd:HOME.slice(),hist:[],hi:0};
+const node=parts=>{let n=FS;for(const p of parts){if(n===null||typeof n!=='object'||!Object.prototype.hasOwnProperty.call(n,p))return undefined;n=n[p]}return n};
+function rp(path){let parts;if(!path||path==='~')return HOME.slice();if(path.startsWith('/'))parts=[];else if(path.startsWith('~/')){parts=HOME.slice();path=path.slice(2)}else parts=T.cwd.slice();for(const s of path.split('/')){if(!s||s==='.')continue;if(s==='..')parts.pop();else parts.push(s)}return parts}
+const pstr=p=>{const s='/'+p.join('/');return s.startsWith('/home/student')?'~'+s.slice(13):s};
+const tout=$('tout'),tin=$('tin');
+function tw(text,cls){const d=document.createElement('div');if(cls)d.className=cls;d.textContent=text;tout.appendChild(d);tout.scrollTop=tout.scrollHeight}
+function prompt(){$('tprompt').textContent='student@kyberlab:'+pstr(T.cwd)+'$'}
+function tok(line){const out=[];let cur='',q=null,has=false;for(const ch of line){if(q){if(ch===q)q=null;else cur+=ch}else if(ch==='"'||ch==="'"){q=ch;has=true}else if(/\s/.test(ch)){if(cur||has){out.push(cur);cur='';has=false}}else cur+=ch}if(cur||has)out.push(cur);return out}
+const MIS=[['whoami','Кім екеніңді біл: whoami'],['hidden','Үй қалтасынан жасырын қалтаны тап (ls -a)'],['flag','Жасырын flag.txt файлын оқы'],['nmap','10.10.10.5 серверінің порттарын сканерле'],['grep','auth.log ішінен сәтсіз кірулерді тап (grep)'],['robots','Веб-сервердің robots.txt файлын оқы']];
+function renderMis(){$('missions').innerHTML=MIS.map(m=>`<div class="${S.mis[m[0]]?'done':''}">${S.mis[m[0]]?'✓':'○'} ${m[1]}</div>`).join('')}
+function mis(id){if(S.mis[id])return;S.mis[id]=1;award('mis-'+id,15);renderMis();tw('[Миссия орындалды] '+MIS.find(m=>m[0]===id)[1]+'  +15 XP','h');if(MIS.every(m=>S.mis[m[0]]))labDone('term');save()}
+const MAN={ls:'ls [-a] [-l] [жол] — қалта ішіндегі файлдарды көрсетеді. -a жасырын файлдарды да көрсетеді.',cd:'cd [жол] — қалтаға өту. cd .. — жоғары, cd ~ — үйге.',cat:'cat файл — файл мазмұнын шығарады.',grep:'grep [-i] [-c] [-v] үлгі [файл] — үлгі бар жолдарды іздейді. -i регистрді елемейді, -c санын береді, -v керісінше.',find:'find [жол] -name "үлгі" — файлдарды атауы бойынша іздейді. * кез келген таңба.',nmap:'nmap [-sV] хост — ашық порттар мен сервистерді сканерлейді. Тек рұқсат бар жүйелерде!',curl:'curl URL — веб-серверге HTTP сұраныс жібереді.',wc:'wc -l — жолдар санын есептейді.',cut:"cut -d' ' -fN — әр жолдан N-ші бөлікті алады.",sort:'sort [-n] [-r] — жолдарды сұрыптайды.',uniq:'uniq [-c] — қайталанатын көрші жолдарды біріктіреді, -c санын көрсетеді.',chmod:'chmod 755 файл — рұқсаттарды өзгертеді.',ping:'ping хост — хосттың қолжетімділігін тексереді.',whoami:'whoami — ағымдағы пайдаланушы аты.',sudo:'sudo команда — root құқығымен орындау (рұқсат болса).',head:'head [-n N] — алғашқы N жол.',tail:'tail [-n N] — соңғы N жол.'};
+function walk(parts,n,acc){for(const k of Object.keys(n)){const p=parts.concat(k);acc.push(p);if(n[k]&&typeof n[k]==='object')walk(p,n[k],acc)}return acc}
+const NMAP=`Starting Nmap 7.94 ( https://nmap.org ) — СИМУЛЯЦИЯ
+Nmap scan report for target.lab (10.10.10.5)
+Host is up (0.021s latency).
+Not shown: 995 closed tcp ports
+PORT     STATE SERVICE VERSION
+21/tcp   open  ftp     vsftpd 3.0.3 (Anonymous FTP login allowed)
+22/tcp   open  ssh     OpenSSH 8.2p1 Ubuntu
+80/tcp   open  http    Apache httpd 2.4.41
+3306/tcp open  mysql   MySQL 5.7.33
+8080/tcp open  http    Jetty 9.4 (Jenkins)
+
+Nmap done: 1 IP address (1 host up) scanned in 7.42 seconds
+
+Талдау: FTP-де anonymous кіру ашық, MySQL интернетке ашық болмауы керек,
+Apache 2.4.41 ескірген. Келесі қадам: curl http://10.10.10.5/robots.txt`;
+function run1(argv,stdin){const [c,...a]=argv;const flags=a.filter(x=>/^-[a-zA-Z]+$/.test(x)).join(''),args=a.filter(x=>!/^-[a-zA-Z]+$/.test(x));
+  const readF=(p)=>{const parts=rp(p),n=node(parts);if(n===undefined)return {e:c+': '+p+': No such file or directory'};if(typeof n==='object')return {e:c+': '+p+': Is a directory'};if(n==='\u0000')return {e:c+': '+p+': Permission denied'};return {t:n,parts}};
+  switch(c){
+  case 'help':return `Қолжетімді командалар:
+  ls, cd, pwd, cat, find, grep, head, tail, wc, cut, sort, uniq, echo
+  whoami, id, uname, ifconfig, ps, ss, ping, nmap, curl, chmod, sudo, history
+  man <команда> — түсіндірме,  missions — тапсырмалар,  clear — тазалау
+Құбыр жұмыс істейді: grep Failed /var/log/auth.log | wc -l`;
+  case 'missions':return MIS.map(m=>(S.mis[m[0]]?'[✓] ':'[ ] ')+m[1]).join('\n');
+  case 'clear':tout.innerHTML='';return '';
+  case 'pwd':return '/'+T.cwd.join('/');
+  case 'whoami':mis('whoami');return 'student';
+  case 'id':return 'uid=1000(student) gid=1000(student) groups=1000(student)';
+  case 'uname':return 'Linux kyberlab 6.8.0-kz #1 SMP x86_64 GNU/Linux';
+  case 'hostname':return 'kyberlab';
+  case 'ifconfig':case 'ip':return 'eth0: inet 10.10.14.7  netmask 255.255.254.0\n      ether 02:42:0a:0a:0e:07\nlo:   inet 127.0.0.1  netmask 255.0.0.0';
+  case 'echo':return args.join(' ');
+  case 'history':return T.hist.map((h,i)=>String(i+1).padStart(4)+'  '+h).join('\n');
+  case 'man':return args[0]?(MAN[args[0]]||'Бұл команда үшін түсіндірме жоқ. help жазып көр.'):'Қай команда? Мысалы: man nmap';
+  case 'cd':{const parts=rp(args[0]),n=node(parts);if(n===undefined)return {e:'cd: '+args[0]+': No such file or directory'};if(typeof n!=='object')return {e:'cd: '+args[0]+': Not a directory'};T.cwd=parts;prompt();return ''}
+  case 'ls':{const parts=rp(args[0]),n=node(parts);if(n===undefined)return {e:'ls: cannot access '+args[0]+': No such file or directory'};if(typeof n!=='object')return args[0];
+    let ks=Object.keys(n).sort();if(!flags.includes('a'))ks=ks.filter(k=>!k.startsWith('.'));else{ks=['.','..'].concat(ks);if(ks.includes('.secret'))mis('hidden')}
+    if(flags.includes('l'))return 'total '+ks.length+'\n'+ks.map(k=>{const v=k==='.'||k==='..'?{}:n[k],d=typeof v==='object';return (d?'drwxr-xr-x':(v==='\u0000'?'-rw-r-----':'-rw-r--r--'))+' 1 '+(v==='\u0000'?'root    shadow ':'student student')+' '+String(d?4096:String(v).length).padStart(5)+' Dec 18 03:14 '+k+(d?'/':'')}).join('\n');
+    return ks.map(k=>k+(k!=='.'&&k!=='..'&&typeof n[k]==='object'?'/':'')).join('   ')}
+  case 'cat':{if(!args.length)return stdin||'';let o=[];for(const p of args){const r=readF(p);if(r.e)return r;o.push(r.t);if(r.t.includes('hidden_files_found'))mis('flag');if(r.t.includes('Disallow'))mis('robots')}return o.join('\n')}
+  case 'head':case 'tail':{let n=10;const i=a.indexOf('-n');if(i>-1)n=parseInt(a[i+1])||10;const f=args.filter(x=>x!==String(n));let t=stdin;if(f.length){const r=readF(f[0]);if(r.e)return r;t=r.t}const L=(t||'').split('\n');return (c==='head'?L.slice(0,n):L.slice(-n)).join('\n')}
+  case 'grep':{if(!args.length)return {e:'grep: үлгі керек. Мысал: grep Failed /var/log/auth.log'};const pat=args[0];let t=stdin;if(args[1]){const r=readF(args[1]);if(r.e)return r;t=r.t}const ci=flags.includes('i'),inv=flags.includes('v');const P=ci?pat.toLowerCase():pat;const L=(t||'').split('\n').filter(l=>((ci?l.toLowerCase():l).includes(P))!==inv);
+    if(/fail/i.test(pat)&&(t||'').includes('sshd['))mis('grep');return flags.includes('c')?String(L.length):L.join('\n')}
+  case 'wc':{let t=stdin;if(args[0]){const r=readF(args[0]);if(r.e)return r;t=r.t}const L=t?t.split('\n').length:0;return flags.includes('l')||!flags?String(L):String(L)}
+  case 'cut':{let d='\t',f=1;for(let i=0;i<a.length;i++){if(a[i].startsWith('-d')){d=a[i].length>2?a[i].slice(2):a[++i]}else if(a[i].startsWith('-f')){f=parseInt(a[i].length>2?a[i].slice(2):a[++i])}}return (stdin||'').split('\n').map(l=>l.split(d)[f-1]??'').join('\n')}
+  case 'sort':{let L=(stdin||'').split('\n');L.sort(flags.includes('n')?(x,y)=>parseFloat(x)-parseFloat(y):undefined);if(flags.includes('r'))L.reverse();return L.join('\n')}
+  case 'uniq':{const L=(stdin||'').split('\n'),o=[];for(const l of L){const last=o[o.length-1];if(last&&last[0]===l)last[1]++;else o.push([l,1])}return o.map(x=>flags.includes('c')?String(x[1]).padStart(7)+' '+x[0]:x[0]).join('\n')}
+  case 'find':{let start=args[0]&&!args[0].startsWith('-')?args[0]:'.';const ni=a.indexOf('-name');const pat=ni>-1?a[ni+1]:null;const sp=rp(start),sn=node(sp);if(!sn||typeof sn!=='object')return {e:'find: '+start+': No such file or directory'};
+    const re=pat?new RegExp('^'+pat.replace(/[.+^${}()|[\]\\]/g,'\\$&').replace(/\*/g,'.*').replace(/\?/g,'.')+'$'):null;const all=walk(sp,sn,[]).filter(p=>!re||re.test(p[p.length-1]));return all.map(p=>'/'+p.join('/')).join('\n')||''}
+  case 'chmod':{if(args.length<2)return {e:'chmod: қолданылуы: chmod 755 файл'};const r=node(rp(args[1]));if(r===undefined)return {e:"chmod: cannot access '"+args[1]+"': No such file or directory"};return '(рұқсаттар '+args[0]+' болып өзгертілді — симуляция)'}
+  case 'sudo':return {e:'[sudo] password for student: \nstudent is not in the sudoers file. This incident will be reported.\n(Бұл — privilege escalation-ның маңызды сабағы: әр әрекет журналға жазылады.)'};
+  case 'ping':{const h=args[0];if(!h)return {e:'ping: хост көрсет'};if(!/^(10\.10\.10\.5|target\.lab|127\.0\.0\.1|localhost|8\.8\.8\.8)$/.test(h))return {e:'ping: '+h+': Name or service not known (зертхана желісінен тыс)'};const ip=h==='target.lab'?'10.10.10.5':h;return `PING ${h} (${ip}) 56(84) bytes of data.\n`+[1,2,3,4].map(i=>`64 bytes from ${ip}: icmp_seq=${i} ttl=63 time=${(18+Math.random()*6).toFixed(1)} ms`).join('\n')+`\n--- ${h} ping statistics ---\n4 packets transmitted, 4 received, 0% packet loss`}
+  case 'nmap':{const h=args[0];if(!h)return {e:'nmap: хост көрсет. Мысал: nmap 10.10.10.5'};if(/^(10\.10\.10\.5|target\.lab)$/.test(h)){mis('nmap');return NMAP}if(/^(127\.0\.0\.1|localhost)$/.test(h))return 'PORT   STATE SERVICE\n22/tcp open  ssh\n\n(Өз машинаңды сканерлеу — қауіпсіз әрі заңды)';return {e:'Нысан зертхана ауқымынан тыс. Рұқсатсыз сканерлеу заң бұзушылық болуы мүмкін.\nТек 10.10.10.5 немесе 127.0.0.1 сканерле.'}}
+  case 'curl':case 'wget':{const u=args[0]||'';const m=u.match(/^(?:https?:\/\/)?(10\.10\.10\.5|target\.lab)(?::80)?(\/.*)?$/);if(!m)return {e:c+': ('+u+') зертхана ауқымынан тыс хост'};let path=(m[2]||'/').replace(/^\//,'');const parts=['var','www','html'].concat(path.split('/').filter(Boolean));let n=node(parts);if(n&&typeof n==='object')n=n['index.html']||n['flag.txt'];if(typeof n!=='string')return '<html><body><h1>404 Not Found</h1></body></html>';if(n.includes('Disallow'))mis('robots');if(path.startsWith('admin-panel-2026')&&!n.includes('KZCTF'))n='KZCTF{robots_reveal_paths}';return n}
+  case 'ssh':return {e:'ssh: бұл зертханада SSH кіру өшірілген. Логтағы шабуылды Лог талдау зертханасында зертте.'};
+  case 'rm':return {e:'rm: бұл зертханада файлдарды жоюға болмайды 🙂'.replace(' 🙂','')};
+  case 'ps':return 'USER       PID %CPU COMMAND\nroot         1  0.0 /sbin/init\nroot       412  0.0 /usr/sbin/sshd -D\nwww-data   733  0.1 apache2 -k start\nmysql      801  0.4 /usr/sbin/mysqld\nstudent   1337  0.0 -bash\nstudent   1402  0.0 ps aux';
+  case 'ss':case 'netstat':return 'Netid State  Local Address:Port  Process\ntcp   LISTEN 0.0.0.0:22          sshd\ntcp   LISTEN 0.0.0.0:80          apache2\ntcp   LISTEN 0.0.0.0:3306        mysqld   <- интернетке ашық!\ntcp   LISTEN 127.0.0.1:631       cupsd\n\nКеңес: MySQL тек 127.0.0.1-де тыңдауы керек.';
+  default:return {e:c+': command not found. help жазып көр.'}}}
+function runLine(line){tw(pstr(T.cwd)==='~'?'student@kyberlab:~$ '+line:'student@kyberlab:'+pstr(T.cwd)+'$ '+line,'p');if(!line.trim())return;T.hist.push(line);T.hi=T.hist.length;
+  const segs=line.split('|');let data='';for(const sg of segs){const argv=tok(sg.trim());if(!argv.length)continue;const r=run1(argv,data);if(r&&typeof r==='object'){tw(r.e,'e');return}data=r}if(data)tw(data);}
+tin.addEventListener('keydown',e=>{if(e.key==='Enter'){const v=tin.value;tin.value='';runLine(v)}else if(e.key==='ArrowUp'){if(T.hi>0){T.hi--;tin.value=T.hist[T.hi]}e.preventDefault()}else if(e.key==='ArrowDown'){if(T.hi<T.hist.length-1){T.hi++;tin.value=T.hist[T.hi]}else{T.hi=T.hist.length;tin.value=''}e.preventDefault()}else if(e.key==='Tab'){e.preventDefault();const v=tin.value,sp=v.lastIndexOf(' '),last=v.slice(sp+1),di=last.lastIndexOf('/'),dir=di>-1?last.slice(0,di+1):'',pre=last.slice(di+1);const n=node(rp(dir||'.'));if(n&&typeof n==='object'){const ms=Object.keys(n).filter(k=>k.startsWith(pre));if(ms.length===1)tin.value=v.slice(0,sp+1)+dir+ms[0]+(typeof n[ms[0]]==='object'?'/':'');else if(ms.length>1)tw(ms.join('   '),'d')}}});
+$('term').addEventListener('click',e=>{if(!window.getSelection().toString())tin.focus({preventScroll:true})});
+
+/* ===================== LABS ===================== */
+const LABS=[['pass','Құпиясөз'],['crypto','Шифрлар'],['sqli','SQL инъекция'],['xss','XSS'],['phish','Фишинг'],['log','Лог талдау'],['hash','Хэш бұзу'],['term','Терминал']];
+$('labTabs').innerHTML=LABS.map((l,i)=>`<button role="tab" aria-selected="${i===0}" data-l="${l[0]}" id="tab-${l[0]}">${ico(LI[l[0]])}${l[1]}</button>`).join('');
+$('labTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of $('labTabs').children)x.setAttribute('aria-selected',x===b);for(const l of LABS)$('lab-'+l[0]).hidden=l[0]!==b.dataset.l});
+
+/* password */
+const COMMON=['123456','password','123456789','qwerty','12345678','111111','1234567','123123','qwerty123','1q2w3e4r','admin','iloveyou','sunshine','dragon','monkey','football','letmein','abc123','000000','welcome','password1','qazaqstan','kazakhstan','almaty','astana','7777777','1qaz2wsx','zxcvbnm','asdfgh','master','shadow','p@ssw0rd','qwertyuiop'];
+function fmtT(s){if(s<1)return 'бірден';const u=[['ғасыр',3.15e9],['жыл',3.15e7],['күн',86400],['сағат',3600],['минут',60],['секунд',1]];for(const [n,v] of u)if(s>=v){const x=s/v;return (x>1e6?'миллиондаған':x>1000?Math.round(x).toLocaleString('ru'):Math.round(x))+' '+n}return 'бірден'}
+function pwCheck(){const p=$('passTest').value;if(!p){$('pMeter').style.width='0';$('pVerdict').textContent='—';$('pTips').innerHTML='';$('pStats').textContent='Энтропия, таңбалар жиыны және бұзу уақыты осында шығады.';return}
+  let pool=0;const has={l:/[a-z]/.test(p),u:/[A-Z]/.test(p),d:/\d/.test(p),s:/[^a-zA-Z0-9а-яәғқңөұүһіё]/i.test(p),k:/[а-яәғқңөұүһіё]/i.test(p)};if(has.l)pool+=26;if(has.u)pool+=26;if(has.d)pool+=10;if(has.s)pool+=33;if(has.k)pool+=42;
+  let ent=[...p].length*Math.log2(Math.max(pool,1));const low=p.toLowerCase(),tips=[];
+  const common=COMMON.some(c=>low===c||low.replace(/[\d!@#$.]+$/,'')===c);if(common){ent=Math.min(ent,10);tips.push('Танымал құпиясөздер тізімінде бар — сөздік шабуылымен секундта табылады.')}
+  if(/(.)\1{2,}/.test(p)){ent*=.8;tips.push('Қайталанатын таңбалар (aaa, 111) бар.')}
+  if(/(19|20)\d{2}/.test(p)){ent*=.85;tips.push('Жыл немесе туған күн — шабуылдаушы бірінші тексереді.')}
+  if(/(qwer|asdf|zxcv|1234|йцук)/i.test(p)){ent*=.7;tips.push('Пернетақта үлгісі (qwerty, 1234) бар.')}
+  if([...p].length<12)tips.push('Кемінде 12–16 таңба қолдан. Ұзындық — ең маңызды фактор.');
+  if(!has.s&&!common)tips.push('Арнайы таңба немесе бос орын қос, немесе бірнеше сөзден фраза жаса.');
+  if(!tips.length)tips.push('Керемет! Енді оны құпиясөз менеджерінде сақта және басқа жерде қайталама.');
+  const off=Math.pow(2,ent)/2/1e10,on=Math.pow(2,ent)/2/100;const pc=Math.min(100,ent/90*100);
+  const lv=ent<28?['Өте әлсіз','var(--bad)']:ent<45?['Әлсіз','#e8833a']:ent<65?['Орташа','#d4b100']:ent<85?['Күшті','var(--ok)']:['Өте күшті','var(--ok)'];
+  $('pMeter').style.width=pc+'%';$('pMeter').style.background=lv[1];$('pVerdict').textContent=lv[0];$('pVerdict').style.color=lv[1];
+  $('pTips').innerHTML=tips.map(t=>'<li>'+esc(t)+'</li>').join('');
+  $('pStats').textContent=`Ұзындығы: ${[...p].length} таңба\nТаңбалар жиыны: ${pool}  (${[has.l&&'a-z',has.u&&'A-Z',has.d&&'0-9',has.s&&'символдар',has.k&&'кирилл'].filter(Boolean).join(', ')})\nЭнтропия: ≈ ${ent.toFixed(1)} бит\n\nОфлайн бұзу (GPU, 10 млрд болжам/с, жылдам хэш):\n  ≈ ${fmtT(off)}\nОнлайн бұзу (100 әрекет/с, бұғатталмаса):\n  ≈ ${fmtT(on)}\n\nЕскерту: bcrypt/Argon2 сияқты баяу хэштер офлайн бұзуды мыңдаған есе баяулатады.`;
+  if(ent>=65&&!common)labDone('pass')}
+$('passTest').addEventListener('input',pwCheck);
+
+/* crypto */
+const NOTES={b64e:'Base64 — кодтау, шифрлау емес! Соңындағы = белгісі оны тануға көмектеседі.',b64d:'Мәтін A–Z, a–z, 0–9, +, / және соңында = болса — Base64 болуы ықтимал.',hexe:'Hex: әр байт екі он алтылық цифрмен жазылады.',hexd:'',bine:'Әр таңба 8 биттен тұрады (UTF-8 кирилл әрпі 2 байт).',bind:'',rot13:'ROT13 екі рет қолданса, бастапқы мәтін қайтады.',caesar:'Цезарь шифры: 25 ғана кілт бар, сондықтан brute force арқылы оңай бұзылады.',brute:'Шабуылдаушы осылай барлық кілттерді сынайды. Мағыналы жолды тап.',xor:'XOR: A ⊕ K ⊕ K = A. Бір байтты кілт 256 нұсқа ғана — оңай бұзылады. Декодтау үшін hex кірісті және сол кілтті бер.',urle:'URL кодтау веб-шабуылдарда сүзгілерді айналып өту үшін жиі қолданылады.',urld:'',sha:'SHA-256 бір бағытты: хэштен мәтінді қайтару мүмкін емес. Бір әріпті өзгертіп, хэштің толық өзгергенін көр.'};
+let cryptoUses=new Set();
+$('cRun').addEventListener('click',()=>{const s=$('cIn').value,op=$('cOp').value,k=parseInt($('cKey').value)||0;let r;try{switch(op){case 'b64e':r=b64e(s);break;case 'b64d':r=b64d(s);break;case 'hexe':r=hexe(s);break;case 'hexd':r=hexd(s);break;case 'bine':r=bine(s);break;case 'bind':r=bind(s);break;case 'rot13':r=caesar(s,13);break;case 'caesar':r=caesar(s,k);break;case 'brute':r=Array.from({length:25},(_,i)=>String(i+1).padStart(2)+': '+caesar(s,-(i+1))).join('\n');break;
+  case 'xor':{const hx=s.replace(/[^0-9a-f]/gi,'');if(hx.length>=2&&hx.length%2===0&&/^[0-9a-f\s]+$/i.test(s.trim()))r=dec((hx.match(/../g)).map(x=>parseInt(x,16)^(k&255)));else r=xorHex(s,k&255);break}
+  case 'urle':r=encodeURIComponent(s);break;case 'urld':r=decodeURIComponent(s);break;case 'sha':r=sha256(s);break}}catch(e){r='Қате: кіріс бұл форматқа сәйкес емес.'}
+  $('cOut').textContent=r||'—';$('cNote').textContent=NOTES[op]||'';cryptoUses.add(op);if(cryptoUses.size>=4)labDone('crypto')});
+
+/* sqli */
+let sqlM='v';$('sqlMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sqlM=b.dataset.m;for(const x of $('sqlMode').children)x.classList.toggle('on',x===b);$('sqlRes').innerHTML='';showQ()});
+function showQ(){const u=$('sqlUser').value,p=$('sqlPass').value;$('sqlQ').textContent=sqlM==='v'?`SELECT * FROM users\nWHERE username = '${u}' AND password = '${p}'`:`SELECT * FROM users\nWHERE username = ? AND password = ?\n\nПараметрлер: [${JSON.stringify(u)}, ${JSON.stringify(p)}]`}
+$('sqlUser').addEventListener('input',showQ);$('sqlPass').addEventListener('input',showQ);
+const USERS=['admin','aigerim','student'];
+$('sqlForm').addEventListener('submit',e=>{e.preventDefault();showQ();const u=$('sqlUser').value,p=$('sqlPass').value,both=u+' '+p;let html;
+  if(sqlM==='s'){html=`<div class="msg evil">Кіру сәтсіз: логин немесе құпиясөз қате.</div><p class="mut">Параметрленген сұраныста енгізілген мән тек мәтін ретінде қарастырылады. <code>'</code> және <code>OR</code> SQL синтаксисіне айналмайды — дерекқор «${esc(u)}» деген пайдаланушыны іздейді, ол жоқ. Қорғаныс жұмыс істеді.</p>`}
+  else{const orm=both.match(/'\s*(or|\|\|)\s+'?(\w+)'?\s*=\s*'?(\w+)'?/i),ortrue=/'\s*or\s+(true|1)\b/i.test(both),cm=u.match(/^\s*(\w+)'\s*(--|#|\/\*)/),un=/union\s+(all\s+)?select/i.test(both);
+    if(un)html=`<div class="msg good">UNION шабуылы сәтті! Басқа кестенің деректері шықты.</div><div class="sq">id | username | password_hash
+1  | admin    | $2b$12$Qx8...kZ (bcrypt)
+2  | aigerim  | 5f4dcc3b5aa765d61d8327deb882cf99 (MD5!)
+3  | student  | e10adc3949ba59abbe56e057f20f883e (MD5!)</div><p class="mut">MD5 хэштерін сөздік арқылы бірден бұзуға болады. Бұл — екі қатенің қосындысы: SQLi + әлсіз хэштеу.</p>`;
+    else if((orm&&orm[2].toLowerCase()===orm[3].toLowerCase())||ortrue)html=`<div class="msg good">Кірдіңіз: admin (бірінші пайдаланушы)! Флаг: KZCTF{sqli_login_bypass}</div><p class="mut">Неге жұмыс істеді: <code>OR '1'='1'</code> шарты әрқашан ақиқат, сондықтан WHERE барлық жолдарды қайтарады, ал қосымша біріншісін — әкімшіні алады. <code>--</code> қалған сұранысты түсініктемеге айналдырады.</p>`;
+    else if(cm&&USERS.includes(cm[1].toLowerCase()))html=`<div class="msg good">Кірдіңіз: ${esc(cm[1])} — құпиясөз тексерілмеді! Флаг: KZCTF{sqli_login_bypass}</div><p class="mut"><code>${esc(cm[1])}'--</code> тырнақшаны жауып, құпиясөз тексерісін түсініктемеге айналдырды.</p>`;
+    else if(both.includes("'"))html=`<div class="msg evil">500 Internal Server Error</div><div class="sq">You have an error in your SQL syntax; check the manual near '${esc(u.slice(u.indexOf("'")))}' at line 2</div><p class="mut">Тамаша белгі! Қате хабары сұранысқа енгізгенің тікелей түсетінін көрсетеді. Енді әрқашан ақиқат шарт қосып көр.</p>`;
+    else html=`<div class="msg evil">Кіру сәтсіз: логин немесе құпиясөз қате.</div>`;
+    if(html.includes('KZCTF')||un)labDone('sqli')}
+  $('sqlRes').innerHTML=html});
+showQ();
+
+/* xss */
+let xssM='v';$('xssMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;xssM=b.dataset.m;for(const x of $('xssMode').children)x.classList.toggle('on',x===b);$('xssRes').innerHTML=''});
+$('xssGo').addEventListener('click',()=>{const v=$('xssIn').value,bad=/<\s*script|on\w+\s*=|javascript:|<\s*iframe|<\s*svg[^>]*on/i.test(v);
+  if(xssM==='v'){$('xssHtml').textContent='<div class="comment">'+v+'</div>';
+    $('xssRes').innerHTML=bad?`<div class="msg good">XSS орындалды! Осал браузер сенің JavaScript кодыңды іске қосты. Флаг: KZCTF{xss_stored_found}</div><p class="mut">Шынайы шабуылда бұл код әр келушінің cookie-ін ұрлап (<code>document.cookie</code>), шабуылдаушы серверіне жібере алады. Пікір дерекқорда сақталғандықтан, бұл — Stored XSS.</p>`:`<div class="msg" style="background:var(--card)">Пікір жарияланды: <span id="xssPlain"></span></div><p class="mut">HTML тегтері өңделеді — мысалы &lt;b&gt;қалың&lt;/b&gt; жазып көр, сосын скрипт қос.</p>`;
+    if(!bad){const sp=$('xssPlain');sp.innerHTML=v.replace(/<(?!\/?(b|i|u|em|strong)>)[^>]*>/gi,'')}else labDone('xss')}
+  else{$('xssHtml').textContent='<div class="comment">'+esc(v)+'</div>\n\nContent-Security-Policy: script-src \'self\'';$('xssRes').innerHTML=`<div class="msg" style="background:var(--card)">Пікір қауіпсіз мәтін ретінде көрсетілді.</div><p class="mut">Барлық <code>&lt;</code> мен <code>&gt;</code> экрандалды, браузер оларды тег емес, жай таңба деп көреді. Тіпті экрандау өткізіп алса да, CSP inline скрипттерді бұғаттайды. Екі қабатты қорғаныс.</p>`}});
+
+/* phishing */
+const MAILS=[
+{f:'QazBank қауіпсіздік қызметі <security@qazbank-verify.top>',s:'ШҰҒЫЛ: картаңыз 24 сағатта бұғатталады',b:'Құрметті клиент! Шотыңызда күдікті әрекет анықталды. Картаны сақтау үшін 24 сағат ішінде деректеріңізді растаңыз: http://qazbank-verify.top/login — карта нөмірі, CVV және SMS код қажет.',ph:1,w:'Домен ресми емес (.top, «verify»), жалпы қаратпа, жалған шұғылдық, CVV пен SMS код сұрайды — банк ешқашан сұрамайды.'},
+{f:'Деканат <dekanat@university.edu.kz>',s:'Қысқы сессия кестесі жарияланды',b:'Студенттер назарына! Қысқы сессия кестесі университет порталының «Кесте» бөлімінде орналастырылды. Порталға әдеттегідей өз бетбелгіңіз арқылы кіріңіз. Сұрақтар болса, деканатқа келіңіз.',ph:0,w:'Таныс ресми домен, сілтеме жоқ, ешқандай дерек сұрамайды, порталға өзің кіруді ұсынады — қалыпты хат.'},
+{f:'CloudMail 365 <no-reply@cloudmai1-support.com>',s:'Пошта жәшігіңіз 99% толды',b:'Пошта жәшігіңіз толды, жаңа хаттар жойылады. Сақтау көлемін тегін ұлғайту үшін 2 сағат ішінде аккаунтқа кіріңіз: [Кіру] (cloudmai1-support.com/verify)',ph:1,w:'Typosquatting: «cloudmai1» — l әрпінің орнына 1 саны. Шұғылдық және құпиясөз енгізетін жалған бет.'},
+{f:'Айгерім (топ старостасы) <aigerim.s@university.edu.kz>',s:'Ертеңгі семинар',b:'Сәлем бәріне! Ертеңгі желілер семинары 10:00-де 305-аудиторияда өтеді. OSI моделін қайталап келіңдер. Кездескенше!',ph:0,w:'Күтілетін мазмұн, ішкі домен, сілтеме де, тіркеме де, дерек сұрау да жоқ.'},
+{f:'ShopKZ ұтыс ойыны <prize@shopkz-gift.win>',s:'Құттықтаймыз! Сіз жаңа смартфон ұттыңыз',b:'Сіз 1 000 000-шы келуші болдыңыз! Сыйлықты алу үшін жеткізу ақысын — 990 теңге — 30 минут ішінде төлеңіз. Карта деректерін осы жерге енгізіңіз.',ph:1,w:'Ашкөздікке ойнау, сен қатыспаған ұтыс, .win домені, «шағын ақы» — клондық карта ұрлау схемасы.'},
+{f:'IT қолдау <it-support@university.edu.kz> · Reply-To: helpdesk.univer@mail-reset.ru',s:'Пошта серверін көшіру — жауап беріңіз',b:'Құрметті қызметкер, бүгін пошта жаңа серверге көшіріледі. Деректер жоғалмас үшін осы хатқа жауап ретінде логин мен құпиясөзіңізді жіберіңіз.',ph:1,w:'From ресми болып көрінеді (жалғанған), бірақ Reply-To бөтен доменге апарады. IT бөлімі ешқашан құпиясөз сұрамайды.'}];
+const phAns={};
+$('mails').innerHTML=MAILS.map((m,i)=>`<div class="mail" data-i="${i}"><div class="hd">Кімнен: ${esc(m.f)}</div><div class="sb">${esc(m.s)}</div><p>${esc(m.b)}</p><div class="row"><button data-a="1">Фишинг</button><button data-a="0">Қауіпсіз</button></div><div class="expl"></div></div>`).join('');
+$('mails').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const card=b.closest('.mail'),i=+card.dataset.i;if(i in phAns)return;const a=+b.dataset.a,ok=a===MAILS[i].ph;phAns[i]=ok;b.style.background=ok?'color-mix(in srgb,var(--ok) 18%,transparent)':'color-mix(in srgb,var(--bad) 18%,transparent)';card.querySelector('.expl').innerHTML=(ok?'<b class="ok">Дұрыс.</b> ':'<b class="bad">Қате.</b> ')+(MAILS[i].ph?'Бұл фишинг. ':'Бұл қауіпсіз. ')+esc(MAILS[i].w);
+  const n=Object.keys(phAns).length,c=Object.values(phAns).filter(Boolean).length;$('phishScore').textContent=`Нәтиже: ${c}/${n}`+(n===MAILS.length?(c>=5?' — керемет, сен фишингке төзімдісің!':' — модуль 7-ні қайта оқып, тағы байқап көр.'):'');if(n===MAILS.length&&c>=5)labDone('phish')});
+
+/* log */
+$('logBox').textContent=LOG.join('\n');
+$('logCheck').addEventListener('click',()=>{const a1=$('lq1').value.trim()===ATK,a2=parseInt($('lq2').value)===ATKFAIL,a3=$('lq3').value.trim().toLowerCase()==='backup';
+  const row=(ok,t)=>`<div>${ok?'<b class="ok">✓</b>':'<b class="bad">✗</b>'} ${t}</div>`;
+  let h=row(a1,'Шабуылдаушы IP')+row(a2,'Сәтсіз әрекеттер саны')+row(a3,'Бұзылған аккаунт');
+  if(a1&&a2&&a3){h+=`<div class="msg good">Инцидент анықталды! ${ATK} мекенжайынан ${ATKFAIL} brute force әрекетінен кейін backup аккаунтына кіру сәтті болды.</div><p><b>Келесі қадамдар (NIST):</b></p><ol style="padding-left:20px;font-size:15px"><li>Оқшаулау: ${ATK} мекенжайын firewall-да бұғаттау, backup сессияларын үзу.</li><li>Жою: backup құпиясөзін ауыстыру, SSH-та құпиясөзбен кіруді өшіріп, тек кілтке ауысу.</li><li>Тексеру: backup аккаунты кіргеннен кейінгі 95 секундта не істегенін анықтау (bash history, жаңа файлдар, cron).</li><li>Жақсарту: fail2ban орнату, SIEM-де «5 сәтсіз кіру + 1 сәтті» ережесін жасау (MITRE T1110).</li></ol>`;labDone('log')}
+  else h+='<p class="mut">Кеңес: терминалда <code>grep '+ATK+' /var/log/auth.log | grep -c Failed</code> және <code>grep Accepted /var/log/auth.log</code> командаларын орында.</p>';
+  $('logRes').innerHTML=h;$('logRes').classList.remove('mut')});
+
+/* hash */
+const WL=['123456','password','qwerty','iloveyou','admin','welcome','monkey','dragon','football','letmein','abc123','master','shadow','qazaqstan','almaty','princess','baseball','trustno1','sunshine','superman','hello123','freedom'];
+const TARGET=sha256('sunshine');$('hTarget').textContent=TARGET;
+$('hList').innerHTML=WL.map(w=>`<span>${w}</span>`).join('');
+let hRunning=false;
+$('hRun').addEventListener('click',()=>{if(hRunning)return;hRunning=true;const sp=$('hList').children;for(const s of sp)s.className='';let i=0;$('hRes').innerHTML='';
+  const step=()=>{if(i>0)sp[i-1].className='';if(i>=WL.length){hRunning=false;return}sp[i].className='t';const h=sha256(WL[i]);$('hRes').innerHTML=`<div class="out">sha256("${esc(WL[i])}") = ${h.slice(0,24)}…</div>`;
+    if(h===TARGET){sp[i].className='f';$('hRes').innerHTML=`<div class="out">sha256("${esc(WL[i])}") = ${h}</div><div class="msg good">Табылды! Құпиясөз: ${esc(WL[i])} (${i+1} әрекет). Флаг: KZCTF{sunshine}</div><p class="mut">Нақты hashcat GPU-да секундына миллиардтаған SHA-256 тексереді, ал rockyou.txt тізімінде 14 миллион құпиясөз бар. Сондықтан жылдам хэш + танымал құпиясөз = бірнеше секунд.</p>`;hRunning=false;labDone('hash');return}
+    i++;setTimeout(step,matchMedia('(prefers-reduced-motion:reduce)').matches?0:110)};step()});
+$('saltGo').addEventListener('click',()=>{const p=$('saltIn').value||'sunshine';const s1=[...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(16).padStart(2,'0')).join(''),s2=[...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(16).padStart(2,'0')).join('');
+  $('saltOut').textContent=`Тұзсыз:\n  ${sha256(p)}\n\nТұз ${s1}:\n  ${sha256(s1+p)}\n\nТұз ${s2}:\n  ${sha256(s2+p)}\n\nБір құпиясөз — үш түрлі хэш. Шабуылдаушы әр пайдаланушыны бөлек бұзуға мәжбүр.`});
+
+/* ===================== CTF ===================== */
+const F=(s)=>'KZCTF{'+s+'}';
+const CTF=[
+{id:'b64',cat:'Crypto',p:10,t:'Бастау: Base64',d:'Мына жолды декодта:',data:b64e(F('base64_is_not_encryption')),f:F('base64_is_not_encryption'),h:'Соңындағы = белгісі — Base64 белгісі. Шифрлар зертханасын қолдан.'},
+{id:'rot',cat:'Crypto',p:10,t:'Тоғыз жүз жыл бұрынғы',d:'Әріптер 13 орынға ығысқан:',data:caesar(F('rot13_classic'),13),f:F('rot13_classic'),h:'ROT13 операциясы.'},
+{id:'hex',cat:'Crypto',p:10,t:'Он алтылық',d:'Байттар hex түрінде:',data:hexe(F('hex_master')),f:F('hex_master'),h:'Hex — декодтау.'},
+{id:'bin',cat:'Crypto',p:15,t:'Тек нөл мен бір',d:'Компьютер осылай көреді:',data:bine(F('bits')),f:F('bits'),h:'Әр 8 бит — бір таңба.'},
+{id:'cae',cat:'Crypto',p:20,t:'Белгісіз ығысу',d:'Цезарь шифры, кілт белгісіз:',data:caesar(F('caesar_shift_seven'),7),f:F('caesar_shift_seven'),h:'Барлық 25 ығысуды сына (brute force). Флаг KZCTF деп басталады.'},
+{id:'xor',cat:'Crypto',p:30,t:'Бір байтты XOR',d:'Флаг бір байтты кілтпен XOR жасалған (кілт — 42). Hex түрінде:',data:xorHex(F('xor_single_byte'),42),f:F('xor_single_byte'),h:'Шифрлар зертханасы → XOR, кілт 42, кіріске hex-ті қой.'},
+{id:'src',cat:'Web',p:15,t:'Бастапқы кодты оқы',d:'Әзірлеушілер жиі құпияларды HTML түсініктемесінде ұмытып кетеді. Беттің бастапқы кодын аш:',data:'',src:1,f:F('always_read_the_source'),h:'Түймені басып, &lt;!-- --&gt; түсініктемесін ізде.'},
+{id:'rob',cat:'Web',p:20,t:'Роботтарға тыйым',d:'10.10.10.5 веб-сервері іздеу жүйелерінен бір бетті жасырған. Терминалда тап.',data:'',f:F('robots_reveal_paths'),h:'curl http://10.10.10.5/robots.txt, сосын Disallow жолына curl жаса.'},
+{id:'sql',cat:'Web',p:25,t:'Әкімші панелі',d:'SQL инъекция зертханасында құпиясөзсіз әкімші болып кір.',data:'',f:F('sqli_login_bypass'),h:"admin'-- немесе ' OR '1'='1' --"},
+{id:'xss',cat:'Web',p:25,t:'Пікірдегі скрипт',d:'XSS зертханасында осал режимде скриптіңді орындат.',data:'',f:F('xss_stored_found'),h:'<img src=x onerror=alert(1)>'},
+{id:'hid',cat:'Linux',p:15,t:'Нүктелі құпия',d:'Терминалдағы үй қалтасында жасырын флаг бар.',data:'',f:F('hidden_files_found'),h:'ls -a, cd .secret, cat flag.txt — немесе find / -name flag.txt'},
+{id:'log',cat:'Forensics',p:30,t:'Түнгі қонақ',d:'auth.log-та brute force жасаған IP мекенжайын тап. Флаг форматы: KZCTF{IP}',data:'',f:F(ATK),h:"grep Failed /var/log/auth.log | cut -d' ' -f11 | sort | uniq -c"},
+{id:'hsh',cat:'Forensics',p:30,t:'Ағып кеткен хэш',d:'Хэш зертханасындағы SHA-256 хэштің құпиясөзін тап. Флаг: KZCTF{құпиясөз}',data:'',f:F('sunshine'),h:'Сөздік шабуылын іске қос.'}];
+function renderCTF(){let pts=0,tot=0;CTF.forEach(c=>{tot+=c.p;if(S.ctf[c.id])pts+=c.p});$('ctfPts').textContent=pts;$('ctfOf').textContent='/ '+tot+' ұпай · '+Object.keys(S.ctf).length+'/'+CTF.length+' флаг';
+  $('ctfGrid').innerHTML=CTF.map(c=>`<div class="ch${S.ctf[c.id]?' solved':''}" id="ch-${c.id}"><div class="top"><span>${c.cat}</span><span>${c.p} ұпай${S.ctf[c.id]?' · шешілді ✓':''}</span></div><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p>${c.data?`<div class="data">${esc(c.data)}</div>`:''}${c.src?`<button type="button" data-src="1">Бастапқы кодты көру</button><div class="data" hidden>&lt;html&gt;\n&lt;head&gt;&lt;title&gt;QazShop&lt;/title&gt;&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;Қош келдіңіз!&lt;/h1&gt;\n  &lt;!-- debug: ${esc(c.f)} --&gt;\n&lt;/body&gt;\n&lt;/html&gt;</div>`:''}<details><summary>Кеңес</summary>${c.h.includes('&lt;')?c.h:esc(c.h)}</details><form data-id="${c.id}"><input aria-label="Флаг" placeholder="KZCTF{...}" id="fl-${c.id}" ${S.ctf[c.id]?'value="'+esc(c.f)+'" disabled':''}><button class="pri" ${S.ctf[c.id]?'disabled':''}>Жіберу</button></form><div class="expl"></div></div>`).join('')}
+$('ctfGrid').addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(b){b.nextElementSibling.hidden=!b.nextElementSibling.hidden}});
+$('ctfGrid').addEventListener('submit',e=>{e.preventDefault();const id=e.target.dataset.id,c=CTF.find(x=>x.id===id),v=$('fl-'+id).value.trim();const ex=e.target.nextElementSibling;
+  if(v.toLowerCase()===c.f.toLowerCase()){S.ctf[id]=1;award('ctf-'+id,c.p);save();renderCTF();renderXP();toast('Флаг қабылданды! +'+c.p+' XP')}else{ex.innerHTML='<b class="bad">Флаг қате.</b> Пішімді тексер: KZCTF{...}'}});
+
+/* ===================== EXAM ===================== */
+let EX=[];
+function renderBest(){$('examBest').textContent=S.best?'Ең жақсы нәтиже: '+S.best+'/20':'';if(S.cert)showCert(S.cert)}
+$('examStart').addEventListener('click',()=>{EX=shuffle(CARDS.filter(c=>c.t==='m'||c.t==='x')).slice(0,20).map(c=>({c,p:present(c)}));$('examRes').innerHTML='';
+  $('examBox').innerHTML=EX.map((x,i)=>`<div class="qq"><p>${i+1}. ${esc(x.c.q)}</p>${x.p.o.map((o,k)=>`<label><input type="radio" name="eq${i}" value="${k}"><span>${esc(o)}</span></label>`).join('')}<div class="expl"></div></div>`).join('')+'<button class="pri" style="margin-top:14px">Жауаптарды тапсыру</button>';$('examStart').textContent='Қайта бастау (жаңа сұрақтар)'});
+$('examBox').addEventListener('submit',e=>{e.preventDefault();let sc=0,wr=0;const qs=$('examBox').querySelectorAll('.qq');EX.forEach((x,i)=>{const ch=$('examBox').querySelector(`input[name=eq${i}]:checked`),ok=ch&&+ch.value===x.p.a;if(ok)sc++;else{wr++;S.wr[x.c.id]=1;S.srs[x.c.id]=0}qs[i].style.borderColor=ok?'var(--ok)':'var(--bad)';qs[i].querySelector('.expl').innerHTML=ok?'<b class="ok">Дұрыс.</b>':'<b class="bad">Қате.</b> Дұрыс жауап: <b>'+esc(x.p.o[x.p.a])+'</b>. '+esc(x.c.e)});
+  S.best=Math.max(S.best||0,sc);save();const pass=sc>=16;
+  $('examRes').innerHTML=`<div class="score" style="margin-top:20px"><b>${sc}/20</b><span>${pass?'Емтихан тапсырылды! Төменде есіміңді жазып, сертификат ал.':'Өту шегі — 16. Қателерді жаттау режимінде қайталап, қайта тапсыр.'}</span></div>`+(wr?`<p>${wr} қате сұрақ «Қателерім» бөліміне қосылды — олар жатталғанша қайталанады. <button type="button" class="pri" id="goWrong">Қателерді жаттау</button></p>`:'')+(pass?`<div class="fld" style="max-width:420px"><label for="certName">Сертификаттағы аты-жөнің</label><input id="certName" placeholder="Аты Тегі"></div><button class="pri" id="certGo" type="button">Сертификат жасау</button><div id="certBox"></div>`:'');
+  if(wr)$('goWrong').addEventListener('click',()=>{startDeck('wrong');$('train').scrollIntoView()});
+  if(pass){award('exam',200);$('certGo').addEventListener('click',()=>{const n=$('certName').value.trim()||'Студент';const d=new Date();S.cert={n,sc,d:d.getDate().toString().padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()};save();showCert(S.cert)})}
+  renderBest();renderDecks();renderTrain();$('examRes').scrollIntoView({block:'start'})});
+function showCert(c){let box=$('certBox');if(!box){box=document.createElement('div');box.id='certBox';$('examRes').appendChild(box)}box.innerHTML=`<div class="cert"><span class="seal">QyranShield академиясы</span><div class="mut" style="margin-top:16px">Осы сертификат куәландырады</div><div class="big">${esc(c.n)}</div><div>киберқауіпсіздік негіздері мен этикалық хакинг курсын аяқтап, қорытынды емтиханды <b>${c.sc}/20</b> нәтижемен тапсырды.</div><div class="mut" style="margin-top:14px">Күні: ${esc(c.d)} · Деңгейі: ${esc($('lvlName').textContent)} · ${S.xp} XP</div></div>`}
+
+/* ===================== GLOSSARY + RESOURCES ===================== */
+function renderGl(){const q=$('glQ').value.trim().toLowerCase();const L=GLOSS.filter(g=>!q||(g[0]+' '+g[1]).toLowerCase().includes(q));$('glList').innerHTML=L.map(g=>`<div><b>${esc(g[0])}</b><span>${esc(g[1])}</span></div>`).join('')||'<p class="mut">Ештеңе табылмады.</p>'}
+$('glQ').addEventListener('input',renderGl);
+$('certs').innerHTML=CERTS.map(c=>`<div class="cbar"><div><b>${c[0]}</b><br><em>${c[1]}</em></div><div><i style="width:${c[2]}%"></i><em>${c[3]}</em></div></div>`).join('');
+$('roles').innerHTML=ROLES.map(r=>`<div><b>${r[0]}</b><p>${r[1]}</p></div>`).join('');
+const CMDS=[['ls -la','folder','Барлық файлдар, жасырындарымен бірге'],['cd /var/log','folder','Журналдар қалтасына өту'],['cat readme.txt','doc','Файлды оқу'],['grep -i failed /var/log/auth.log','search','Логтан сәтсіз кірулерді іздеу'],['find / -name "*.txt"','search','Бүкіл жүйеден файл іздеу'],['chmod 600 notes.txt','lock','Файлды тек өзіңе қалдыру'],['ps aux','cpu','Жұмыс істеп тұрған процестер'],['ss -tulpn','net','Қай порттар тыңдап тұр'],['sudo -l','shield','Әкімші құқығың бар ма'],['curl http://10.10.10.5/','globe','Веб-серверге сұраныс'],['nmap 10.10.10.5','target','Порттар мен сервистерді сканерлеу'],['tail -n 5 /var/log/auth.log','doc','Логтың соңғы жолдары']];
+$('cmds').innerHTML=CMDS.map((c,i)=>`<button type="button" class="cmd" data-i="${i}"><span class="ic">${ico(c[1])}</span><code>${esc(c[0])}</code><span>${c[2]}</span></button>`).join('');
+$('cmds').addEventListener('click',e=>{const b=e.target.closest('.cmd');if(!b)return;tin.value=CMDS[+b.dataset.i][0];$('term').scrollIntoView({block:'center'});tin.focus({preventScroll:true})});
+const DIS=[['Kali Linux','KL','#00b347','Пентестке арналған: жүздеген құрал алдын ала орнатылған. Debian негізінде.'],['Parrot Security','PS','#0f766e','Kali-ға жеңіл балама, анонимдік пен әзірлеу құралдары бар.'],['Ubuntu','UB','#b45309','Серверлер мен бастаушылар арасында ең танымал.'],['Debian','DB','#9f1239','Тұрақтылығымен белгілі, көп дистрибутивтің негізі.'],['Arch / BlackArch','AR','#1d4ed8','Жүйені терең түсінгісі келетіндерге.'],['REMnux','RX','#6d28d9','Зиянды бағдарламаларды талдауға арналған жинақ.']];
+$('distros').innerHTML=DIS.map(d=>`<div><i style="background:${d[2]}">${d[1]}</i><div><b>${d[0]}</b><span>${d[3]}</span></div></div>`).join('');
+const FT=[['bin','негізгі командалар'],['etc','баптаулар: passwd, shadow'],['home','пайдаланушылар қалтасы'],['root','әкімшінің үйі'],['tmp','бәрі жаза алады — қауіп!'],['usr','бағдарламалар'],['var/log','журналдар (логтар)']];
+$('fsTree').innerHTML='<rect x="6" y="4" width="48" height="34" rx="9" fill="#00ff66"/><text x="30" y="27" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="17" fill="#000d05">/</text><path d="M30 38V'+(62+(FT.length-1)*42)+'" stroke="#00cc52" stroke-width="2"/>'+FT.map((f,i)=>{const y=62+i*42;return `<path d="M30 ${y}h22" stroke="#00cc52" stroke-width="2"/><path transform="translate(56 ${y-11})" d="M0 3a2 2 0 0 1 2-2h7l2.5 3H24a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2Z" fill="${f[0]==='tmp'?'#ff8a80':'#00ff66'}"/><text x="92" y="${y+5}" font-family="JetBrains Mono,monospace" font-weight="700" font-size="14" fill="#00ff66">/${f[0]}</text><text x="178" y="${y+5}" font-family="Manrope,sans-serif" font-size="13" fill="#8fd4a4">${f[1]}</text>`}).join('');
+{const P='-rwxr-xr--',col=i=>i===0?'#0e3a1d':i<4?'#00ff66':i<7?'#00ff66':'#5f9e74';let s='';[...P].forEach((ch,i)=>{const x=8+i*38.4;s+=`<rect x="${x}" y="8" width="34" height="40" rx="7" fill="${col(i)}"/><text x="${x+17}" y="35" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="18" fill="${i===0?'#00ff66':'#000d05'}">${ch}</text>`});
+[['иесі','rwx = 4+2+1 = 7',46.4],['топ','r-x = 4+1 = 5',161.6],['басқалар','r-- = 4',276.8]].forEach(g=>{s+=`<path d="M${g[2]} 58v8h${110}v-8" fill="none" stroke="#00cc52" stroke-width="2"/><text x="${g[2]+55}" y="88" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="14" fill="#fff">${g[0]}</text><text x="${g[2]+55}" y="108" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#8fd4a4">${g[1]}</text>`});
+s+='<text x="200" y="140" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="15" fill="#00ff66">chmod 754 file</text>';$('permSvg').innerHTML=s}
+$('resList').innerHTML=RES.map(r=>`<a href="${r[1]}" target="_blank" rel="noopener"><b>${esc(r[0])}</b><span>${esc(r[2])}</span></a>`).join('');
+
+$('resetBtn').addEventListener('click',()=>{const b=$('resetBtn');if(b.dataset.c){S={xp:0,got:{},mods:{},labs:{},ctf:{},mis:{},best:0,cert:null,srs:{},wr:{}};save();location.reload()}else{b.dataset.c=1;b.textContent='Растау: барлығын өшіру';setTimeout(()=>{delete b.dataset.c;b.textContent='Прогресті тазалау'},4000)}});
+
+/* ===================== EASY EXPLANATIONS ===================== */
+const ZE=[
+'Киберқауіпсіздікті үйіңді қорғау деп елестет. Құпиялылық — бөтен адам терезеден ішке қарай алмайды. Тұтастық — ешкім заттарыңды сенсіз ауыстырмайды. Қолжетімділік — өзің кез келген уақытта үйге кіре аласың. Осалдық — ашық қалған терезе, қауіп — ұры, тәуекел — ұрының сол терезеден кіру мүмкіндігі.',
+'Желі — пошта сияқты. IP мекенжай — үйдің мекенжайы, порт — пәтер нөмірі: 443-пәтерде HTTPS, 22-пәтерде SSH тұрады. TCP — тапсырыс хат, «алдың ба?» деп растайды. UDP — жай ашықхат: жіберді де кетті. DNS — телефон кітапшасы: сайттың атын айтсаң, нөмірін (IP) береді.',
+'Linux файл жүйесі — үлкен ағаш. Түбірі — /, бұтақтары — қалталар. cd — бір бөлмеден екіншісіне өту, ls — бөлмеде не бар екенін қарау, cat — кітапты ашып оқу. Нүктемен басталған файлдар — шкафқа тығылған заттар, ls -a шкафты ашып көрсетеді. root — үйдің иесі, оған бәріне рұқсат.',
+'Кодтау — мәтінді басқа әліпбимен жазу: кез келген адам қайта оқи алады. Шифрлау — сандыққа құлып салу: кілті барлар ғана ашады. Хэштеу — етті тартқыштан өткізу: фаршты қайтадан етке айналдыра алмайсың, бірақ бірдей ет әрқашан бірдей фарш береді. Тұз — әр адамның фаршына өзгеше дәмдеуіш қосу, сондықтан екі фарш ешқашан ұқсамайды.',
+'SQL инъекция: сен дүкенге «маған нан бер» деп жазба бересің, ал алаяқ «маған нан бер ЖӘНЕ кассаны да бер» деп жазады, ал сатушы ойланбай орындайды. Қорғаныс — сатушы жазбаны тек тауардың атауы ретінде оқиды. XSS — қабырға газетіне «мұны оқыған адам әмиянын маған береді» деген сиқырлы жазба ілгендей: оқыған әр браузер оны орындайды.',
+'Құпиясөз — үйдің кілті. MFA — есікте кілттен бөлек күзетші де тұрады: кілтің болса да, бетіңді көрсетуің керек. Бір кілтпен бірнеше үйді ашу (бір құпиясөз — бірнеше сайт) қауіпті: бір кілт ұрланса, бәрі ашылады. Ұзын фраза — ұзын, күрделі кілт, оны жасау қиын.',
+'Алаяқ құлыпты бұзбайды — есікті өзің ашып беретіндей етіп сені алдайды. Ол асықтырады («тез!»), қорқытады («шотың бұғатталады!») немесе сыйлық уәде етеді. Ереже қарапайым: біреу асықтырса — тоқта, ойлан, ресми нөмірге өзің қоңырау шал.',
+'Вирус — басқа файлға жабысатын кене. Құрт — үйден үйге өздігінен жүгіретін тышқан. Троян — ішінде жау жасырынған сыйлық ат. Ransomware — үйіңдегі бәрін сейфке салып, кілті үшін ақша сұрайтын ұры. Ең жақсы қорғаныс — сақтық көшірме: заттарыңның екінші данасы басқа жерде тұрса, ұрыдан қорықпайсың.',
+'Пентестер — банктің өзі жалдаған «ұры». Ол рұқсатпен кіруге тырысады да, тапқан әлсіз жерлерін иесіне айтады. Кезеңдері: үйді сырттан бақылау (барлау), есік-терезелерді санау (сканерлеу), ашық терезені табу (осалдық), ішке кіру (эксплуатация), соңында есеп жазу. Рұқсатсыз істесе — бұл нағыз ұрлық.',
+'Blue team — үйдің күзет қызметі. Камералар — логтар, бақылау пульті — SIEM, дабыл — IDS. Ұры кірсе: алдымен оны бір бөлмеге қамайды (оқшаулау), шығарып жібереді (жою), бұзылғанды жөндейді (қалпына келтіру), сосын құлыпты күшейтеді (сабақ алу).',
+'Бұлт — жалға алынған пәтер. Ғимараттың қабырғасы мен лифтісіне иесі жауап береді, ал пәтердің есігін жабу — сенің міндетің. Бұлттағы ағып кетулердің көбі есікті ашық қалдырудан болады. IoT — есігінде «admin» деген кілт ілулі тұрған смарт-үй.',
+'Киберқауіпсіздікті үйрену — спорт сияқты: аптасына бір рет көп жаттыққаннан гөрі күнде аз-аздан жаттыққан тиімді. Алдымен негіз (желі, Linux), сосын бағыт таңда: шабуыл (red) немесе қорғаныс (blue). Әр шешкен тапсырмаңды жазып қой — бұл сенің портфолиоң.'];
+M.forEach((m,i)=>m.z=ZE[i]);
+
+/* ===================== TRAINER (spaced repetition) ===================== */
+const PORTS=[[21,'FTP','файл жіберу, шифрланбайды'],[22,'SSH','серверді қашықтан қауіпсіз басқару'],[23,'Telnet','ескі, шифрланбаған қашықтан кіру'],[25,'SMTP','пошта жіберу'],[53,'DNS','домен атын IP-ге айналдыру'],[80,'HTTP','шифрланбаған веб'],[110,'POP3','поштаны жүктеп алу'],[143,'IMAP','поштаны серверде оқу'],[443,'HTTPS','шифрланған веб'],[445,'SMB','Windows файл бөлісу'],[3306,'MySQL','дерекқор'],[3389,'RDP','Windows жұмыс үстеліне қашықтан кіру'],[5432,'PostgreSQL','дерекқор'],[8080,'HTTP-alt','қосымша веб-порт, жиі прокси немесе Jenkins']];
+const LCMD=[['ls -a','Жасырын файлдарды қоса көрсету'],['pwd','Қазір қай қалтада тұрғаныңды көрсету'],['cd ..','Бір деңгей жоғары қалтаға өту'],['cat','Файлдың ішін экранға шығару'],['grep','Мәтін ішінен сөз іздеу'],['find','Файлды атауы бойынша іздеу'],['chmod','Файл рұқсаттарын өзгерту'],['sudo','Әкімші (root) құқығымен орындау'],['ps aux','Іске қосылған процестерді көру'],['whoami','Қай пайдаланушы екеніңді білу'],['tail -f','Логты нақты уақытта бақылау'],['wc -l','Жолдар санын есептеу'],['ss -tulpn','Тыңдап тұрған порттарды көру'],['curl','Веб-серверге сұраныс жіберу'],['nmap','Желідегі порттарды сканерлеу']];
+function pick(right,all){const o=shuffle([right,...shuffle(all.filter(x=>x!==right)).slice(0,3)]);return {o,a:o.indexOf(right)}}
+const CARDS=[];
+M.forEach((m,i)=>m.q.forEach((q,j)=>CARDS.push({id:`m:${i}:${j}`,d:'m'+i,t:'m',q:q[0],o:q[1],a:q[2],e:q[3],z:m.z})));
+EXTRA.forEach((q,i)=>CARDS.push({id:'x:'+i,d:'mix',t:'x',q:q[0],o:q[1],a:q[2],e:q[3]}));
+PORTS.forEach(p=>CARDS.push({id:'p:'+p[0],d:'ports',t:'p',q:`${p[0]}-порт қай сервиске тиесілі?`,gen:()=>pick(p[1],PORTS.map(x=>x[1])),e:`${p[0]}-порт — ${p[1]}: ${p[2]}.`,z:'Портты пәтер нөмірі деп елестет: бір ғимаратта (серверде) көп пәтер бар, әр пәтерде бір қызмет тұрады. Ең жиі кездесетіндерін жаттап ал: 22 — SSH, 80 — HTTP, 443 — HTTPS, 3306 — MySQL.'}));
+LCMD.forEach(c=>CARDS.push({id:'c:'+c[0],d:'linux',t:'c',q:`«${c[1]}» — қай команда?`,gen:()=>pick(c[0],LCMD.map(x=>x[0])),e:`${c[0]} — ${c[1].toLowerCase()}.`,z:'Команданы терминалда өзің теріп көр — қолмен жазғанда тезірек есте қалады. Жоғарыдағы «Linux» бөліміндегі терминал дәл осыған арналған.'}));
+GLOSS.forEach(g=>CARDS.push({id:'g:'+g[0],d:'gloss',t:'g',q:`«${g[0]}» дегеніміз не?`,gen:()=>pick(g[1],GLOSS.map(x=>x[1])),e:`${g[0]} — ${g[1]}`}));
+function present(c){if(c.gen)return c.gen();const idx=shuffle(c.o.map((_,i)=>i));return {o:idx.map(i=>c.o[i]),a:idx.indexOf(c.a)}}
+const DECKS=[['all','Барлығы'],['wrong','Қателерім'],['linux','Linux командалары'],['ports','Порттар'],['gloss','Терминдер'],['mix','Аралас']];
+const deckName=d=>d.startsWith('m')&&d!=='mix'?(+d.slice(1)+1)+'-модуль: '+M[+d.slice(1)].n:(DECKS.find(x=>x[0]===d)||['',''])[1];
+const deckCards=d=>d==='all'?CARDS:d==='wrong'?CARDS.filter(c=>S.wr[c.id]):CARDS.filter(c=>c.d===d);
+const TR={d:'linux',q:[],c:null,p:null,ans:false,done:false};
+function renderDecks(){$('decks').innerHTML=DECKS.map(d=>`<button type="button" data-d="${d[0]}" class="${TR.d===d[0]?'on':''}">${d[1]}${d[0]==='wrong'?' ('+Object.keys(S.wr).length+')':''}</button>`).join('')+`<select id="deckMod" aria-label="Модуль бойынша"><option value="">Модуль бойынша…</option>${M.map((m,i)=>`<option value="m${i}" ${TR.d==='m'+i?'selected':''}>${i+1}. ${m.n}</option>`).join('')}</select>`}
+function startDeck(d){TR.d=d;TR.done=false;const L=deckCards(d).filter(c=>(S.srs[c.id]??0)<3||S.srs[c.id]===undefined);const seen=shuffle(L.filter(c=>S.srs[c.id]!==undefined&&S.srs[c.id]<3)),nw=shuffle(L.filter(c=>S.srs[c.id]===undefined));TR.q=seen.concat(nw);renderDecks();nextCard()}
+function nextCard(){TR.ans=false;if(!TR.q.length){TR.c=null;renderCard();return}TR.c=TR.q.shift();TR.p=present(TR.c);renderCard()}
+const dots=b=>'●'.repeat(b)+'○'.repeat(3-b);
+function renderCard(){const el=$('card');renderTrain();
+  if(!TR.c){const n=deckCards(TR.d).length;if(!n){el.innerHTML=`<div class="meta"><span>${esc(deckName(TR.d))}</span></div><p class="q">Мұнда әзірге сұрақ жоқ.</p><p class="mut">«Қателерім» бөліміне модуль тесттері, емтихан және жаттау кезіндегі қате жауаптарың түседі. Қатесіз болсаң — бұл жақсы белгі!</p>`;return}
+    if(award('deck-'+TR.d,30));el.innerHTML=`<div class="meta"><span>${esc(deckName(TR.d))}</span><span>${n}/${n}</span></div><p class="q">Жарайсың! Бұл бөлімнің барлық ${n} сұрағы жатталды.</p><p class="mut">Ұмытпау үшін бірнеше күннен кейін басқа бөлімдермен бірге «Барлығы» режимінде қайтала.</p><div class="row"><button class="pri" type="button" data-go="all">«Барлығы» бөліміне өту</button><button type="button" data-go="reset">Осы бөлімді қайта бастау</button></div>`;return}
+  const c=TR.c,b=S.srs[c.id]??0;
+  el.innerHTML=`<div class="meta"><span>${esc(deckName(c.t==='m'?c.d:TR.d==='all'||TR.d==='wrong'?c.d:TR.d))}</span><span>Жатталуы: <span class="dots">${dots(b)}</span> · кезекте ${TR.q.length+1}</span></div><p class="q">${esc(c.q)}</p><div class="opts">${TR.p.o.map((o,k)=>`<button type="button" data-k="${k}"><kbd>${k+1}</kbd><span>${esc(o)}</span></button>`).join('')}</div><div id="fb"></div>`}
+function answer(k){if(TR.ans||!TR.c)return;TR.ans=true;const c=TR.c,ok=k===TR.p.a,bs=$('card').querySelectorAll('.opts button');bs[TR.p.a].classList.add('ra');if(!ok)bs[k].classList.add('wa');
+  let b=S.srs[c.id];if(ok){b=Math.min(3,(b??0)+1);if(b<3)TR.q.splice(Math.min(TR.q.length,b===1?4:8),0,c);else{delete S.wr[c.id];award('srs-'+c.id,3)}}else{b=0;S.wr[c.id]=1;TR.q.splice(Math.min(TR.q.length,2),0,c)}
+  S.srs[c.id]=b;save();
+  $('fb').innerHTML=(ok?`<div class="msg good">Дұрыс! ${b===3?'Бұл сұрақ жатталды.':'Тағы '+(3-b)+' рет дұрыс жауап берсең, жатталады.'}</div>`:`<div class="msg evil">Қате. Дұрыс жауап: ${esc(TR.p.o[TR.p.a])}. Бұл сұрақ жақында қайта шығады.</div>`)+`<p style="margin:10px 0 0">${esc(c.e)}</p>`+(!ok&&c.z?`<div class="easy"><b>&gt; Оңай тілмен</b><p>${esc(c.z)}</p></div>`:'')+`<button class="pri nx" type="button" data-next="1">Келесі →</button>`;
+  $('card').querySelector('[data-next]').focus({preventScroll:true});renderTrain()}
+function renderTrain(){const L=deckCards(TR.d),m=L.filter(c=>S.srs[c.id]===3).length,l=L.filter(c=>S.srs[c.id]!==undefined&&S.srs[c.id]<3).length;$('tsM').textContent=m+' / '+L.length;$('tsL').textContent=l;$('tsN').textContent=L.length-m-l;$('tsBar').style.width=(L.length?m/L.length*100:0)+'%';const w=$('decks').querySelector('[data-d=wrong]');if(w)w.textContent='Қателерім ('+Object.keys(S.wr).length+')';renderXP()}
+$('decks').addEventListener('click',e=>{const b=e.target.closest('button');if(b)startDeck(b.dataset.d)});
+$('decks').addEventListener('change',e=>{if(e.target.value)startDeck(e.target.value)});
+$('card').addEventListener('click',e=>{const o=e.target.closest('.opts button');if(o)return answer(+o.dataset.k);if(e.target.closest('[data-next]'))return nextCard();const g=e.target.closest('[data-go]');if(g){if(g.dataset.go==='reset'){deckCards(TR.d).forEach(c=>{delete S.srs[c.id]});save();startDeck(TR.d)}else startDeck('all')}});
+$('deckReset').addEventListener('click',()=>{const b=$('deckReset');if(!b.dataset.c){b.dataset.c=1;b.textContent='Растау: прогресті өшіру';setTimeout(()=>{delete b.dataset.c;b.textContent='Бұл бөлімді нөлден бастау'},4000);return}delete b.dataset.c;b.textContent='Бұл бөлімді нөлден бастау';deckCards(TR.d).forEach(c=>{delete S.srs[c.id];delete S.wr[c.id]});save();startDeck(TR.d)});
+let trVis=false;new IntersectionObserver(es=>{trVis=es[0].isIntersecting},{threshold:.3}).observe($('card'));
+addEventListener('keydown',e=>{if(!trVis||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||''))return;if(/^[1-4]$/.test(e.key)&&!TR.ans&&TR.c&&+e.key<=TR.p.o.length){e.preventDefault();answer(+e.key-1)}else if(e.key==='Enter'&&TR.ans&&document.activeElement?.dataset?.next===undefined){e.preventDefault();nextCard()}});
+
+/* ===================== MATRIX RAIN + TYPING ===================== */
+{const cv=$('rain'),cx=cv.getContext('2d'),CH='0101<>/{}$#KZCTFӘҒҚҢӨҰҮІ0101ABCDEF';const fs=16;let cols=0,drops=[],W=0,H=0,vis=true,last=0;
+  const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const size=()=>{const r=cv.getBoundingClientRect();W=cv.width=Math.max(1,Math.round(r.width));H=cv.height=Math.max(1,Math.round(r.height));cols=Math.ceil(W/fs);drops=Array.from({length:cols},()=>Math.random()*-H/fs);cx.fillStyle='#000';cx.fillRect(0,0,W,H);if(rm)still()};
+  const ch=()=>CH[Math.floor(Math.random()*CH.length)];
+  function still(){cx.font=fs+'px JetBrains Mono,monospace';for(let i=0;i<cols;i++)for(let y=0;y<H/fs;y++)if(Math.random()<.35){cx.fillStyle=`rgba(0,255,102,${(Math.random()*.6+.1).toFixed(2)})`;cx.fillText(ch(),i*fs,y*fs)}}
+  function frame(t){if(!vis||document.hidden){requestAnimationFrame(frame);return}if(t-last>55){last=t;cx.fillStyle='rgba(0,6,2,.09)';cx.fillRect(0,0,W,H);cx.font=fs+'px JetBrains Mono,monospace';
+    for(let i=0;i<cols;i++){const y=drops[i]*fs;cx.fillStyle='#d8ffe4';cx.fillText(ch(),i*fs,y);cx.fillStyle='#00ff66';cx.fillText(ch(),i*fs,y-fs);if(y>H&&Math.random()>.975)drops[i]=0;drops[i]+=1}}
+    requestAnimationFrame(frame)}
+  const rainRO=new ResizeObserver(size);rainRO.observe(cv);
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(cv);
+  if(!rm)requestAnimationFrame(frame);
+  const tx='root@qyranshield:~# ./learn --mode=hacker --lang=kz',el=$('typed');if(rm)el.textContent=tx;else{let i=0;const ty=()=>{el.textContent=tx.slice(0,++i);if(i<tx.length)setTimeout(ty,45)};setTimeout(ty,400)}}
+
+/* ===================== BOOT ===================== */
+function start(d){try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}if(d&&d.S&&!Object.keys(S.got).length)S=Object.assign(S,d.S);
+  S.srs=S.srs||{};S.wr=S.wr||{};renderMods();renderCTF();renderGl();renderMis();renderXP();renderBest();prompt();startDeck(Object.keys(S.wr).length?'wrong':'linux');
+  for(const id of Object.keys(S.labs))labDone(id);
+  tw('QyranShield зертханасына қош келдің, student!','h');tw('Бастау үшін: help  ·  тапсырмалар: missions');
+  const m=location.hash.match(/^#mod-(\d+)$/);if(m&&$('mod-'+m[1]))$('mod-'+m[1]).open=true;
+  window.claude?.hot?.snapshot?.(()=>({S}))}
+const H=window.claude?.hot;H?.ready?H.ready(start):start(H?.data??{});
+}
+</script>
+</body>
+</html>
